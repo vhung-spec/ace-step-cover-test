@@ -50,6 +50,10 @@ A piece is a short score, the shape an AI composer is asked to write:
 - hold: the longest (beats) an accompanying note is held; pedal_beats: the
   pedal taken again this often within a chord (else once a chord); lh_soft:
   the left hand this much softer (velocity), all to keep it light and clear;
+  bass_accent: how much harder the flow's bass is struck than the tones
+  above it (6); bass_soft: the flow's bass, wherever struck, this much
+  softer (0); melody_swell: how much the tune swells with each phrase (6,
+  velocity); melody_lift: how much louder a higher note (0.7 a semitone);
 - pedal_steps: with vary, the pedal also taken again as the tune steps onto a
   note next to one the pedal still holds, so the two do not beat (a buzz);
 - texture, the piano's left hand: arp (broken chords in eighths, up and
@@ -459,6 +463,19 @@ STYLES["thu-vien-ngu"] = STYLES["thu-vien-ngu"] | {
     "melody_velocity": [28, 46], "lh_soft": 6,
     "piano_echo": {"beats": 1.0, "feedback": 0.3, "mix": 0.11, "lowpass": 1800},
     "piano_tone": STYLES["thu-vien"]["piano_tone"] | {"lowpass": 3600}}
+# Less low, no note too strong, easier to sleep to ("tôi muốn ít trầm hơn, ít nốt mạnh quá, nhạc dễ ngủ hơn"). The
+# notes struck hardest were the left hand's: its bass at each chord and again mid-bar (median 35, 95 % under 43, at
+# most 48), harder than the tune (32, 40, 46). Now the bass leans no more than the tones above it and sits 5
+# under them wherever struck (28, 34), the tune swells half as much with each phrase (3) and rises half as much on
+# higher notes (0.35 a semitone), no key struck harder than 40; the strike softened (30 ms); the lows eased further
+# (EQ_SOFT_LOW: 8 dB down at 80 Hz, 5 at 150, 2.5 at 250, the highs as before). The bass stays from C3: from D3 or
+# E3, under these tunes the hand would often be left one note to rock on (77 and 140 of 630 chords, against 25).
+# The pieces also 4 bpm slower.
+EQ_SOFT_LOW = [(80, -8), (150, -5), (250, -2.5), (400, 0), (700, 0), (1200, -1.5), (2000, -4.5), (3000, -8),
+               (5000, -12), (8000, -16)]
+STYLES["thu-vien-ngu"] = STYLES["thu-vien-ngu"] | {
+    "bass_accent": 0, "bass_soft": 5, "melody_swell": 3, "melody_lift": 0.35, "velocity_cap": 40,
+    "piano_tone": STYLES["thu-vien-ngu"]["piano_tone"] | {"eq": [list(q) for q in EQ_SOFT_LOW], "attack": 0.03}}
 
 # How loud each part sits against the piano (dB while it plays).
 ROLES = {"piano": 0.0, "bass": -9.0, "melody2": -6.0, "pad": -12.0, "low": -13.0, "drone": -15.0}
@@ -701,8 +718,9 @@ def play_melody_human(piece: Piece, piano: Part) -> None:
     for tick, notes, length in on_piano:
         section = piece.section_at(tick)
         position = piece.phrase_at(tick)[3]
-        velocity = max(30, soft + (loud - soft) * section.get("dyn", 0.4) + 6 * phrase_shape(position)
-                       + a * 0.7 * (max(notes) - middle) + piece.hrng.gauss(0, 3 * a))
+        velocity = max(30, soft + (loud - soft) * section.get("dyn", 0.4)
+                       + piece.score.get("melody_swell", 6) * phrase_shape(position)
+                       + a * piece.score.get("melody_lift", 0.7) * (max(notes) - middle) + piece.hrng.gauss(0, 3 * a))
         late = piece.ms(20 * a if tick in firsts else -12 * a) + piece.ms(piece.hrng.gauss(0, 7 * a))
         for k, note in enumerate(sorted(notes, reverse=True)):
             piano.add(tick + late + 12 * k, note, velocity - 6 * k, length)
@@ -731,7 +749,8 @@ def flow_human(piece: Piece, piano: Part, tick: int, length: int, low: int, tone
     if piece.vary and ending and still and len(ladder) >= 3:
         for k, n in enumerate(ladder):
             piano.add(tick + piece.ms(75 * k + piece.hrng.gauss(0, 10 * a)), n,
-                      max(22, velocity + 4 - 3 * k + piece.hrng.gauss(0, 3 * a)), length)
+                      max(22, velocity + 4 - 3 * k - (piece.score.get("bass_soft", 0) if k == 0 else 0)
+                          + piece.hrng.gauss(0, 3 * a)), length)
         return
     if piece.vary and still and not busy and len(ladder) == 4:
         order = [0, 1, 2, 3, 2, 1, 2, 1] if piece.beats % 2 == 0 else [0, 1, 2, 3, 2, 1]
@@ -746,7 +765,8 @@ def flow_human(piece: Piece, piano: Part, tick: int, length: int, low: int, tone
     for k in slots:
         step = order[k % len(order)] % len(ladder)
         at = tick + k * EIGHTH + piece.ms(piece.hrng.gauss(0, 14 * a) + (6 * a if k % 2 else 0))
-        strength = max(22, velocity + (6 if k == 0 else 0) - 3 * step + 4 * a * shape + piece.hrng.gauss(0, 3 * a)
+        strength = max(22, velocity + (piece.score.get("bass_accent", 6) if k == 0 else 0) - 3 * step + 4 * a * shape
+                       - (piece.score.get("bass_soft", 0) if step == 0 else 0) + piece.hrng.gauss(0, 3 * a)
                        - (2 if piece.vary and busy else 0))  # never so soft a note is lost
         piano.add(max(tick - piece.ms(30), at), ladder[step], strength, length if k == 0 else min(hold, length - k * EIGHTH))
 

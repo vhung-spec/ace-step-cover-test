@@ -699,3 +699,12 @@ Người dùng: "tôi muốn tiếng vọng ít hơn, nhẹ nhàng hơn" (vòng 
 mỗi lần lặp 0,3, tối dần từ 1,8 kHz; `thu-vien` gốc là 0,16), đánh khẽ hơn nữa (giai điệu 28-46, tay trái khẽ hơn 6),
 đỉnh tiếng đàn tròn hơn một chút (lọc từ 3,6 kHz thay vì 4,2). Tay trái vẫn `flow`, giai điệu giữ nguyên. Đã soát lại:
 không hai nốt cách nửa cung ngân cùng lúc.
+
+Người dùng: "tôi muốn ít trầm hơn, ít nốt mạnh quá, nhạc dễ ngủ hơn" (vòng 46). Đo lại thì nốt đánh mạnh nhất là nốt
+trầm của tay trái (đầu mỗi hợp âm và giữa ô nhịp: trung vị 35, 95 % dưới 43, mạnh nhất 48), mạnh hơn cả giai điệu (32,
+40, 46); ở bản thu chính thức, phần lớn những chỗ âm lượng vọt lên hơn 9 dB là ở dải trầm. `thu-vien-ngu` sửa lại:
+nốt trầm không còn nhấn (`bass_accent` 0) và khẽ hơn các nốt phía trên 5 (`bass_soft`; còn 28, 34), giai điệu phồng
+theo câu một nửa (`melody_swell` 3) và nốt cao nổi một nửa (`melody_lift` 0,35), không phím nào mạnh quá 40
+(`velocity_cap`), tiếng búa mềm hơn (30 ms), âm trầm giảm thêm (`EQ_SOFT_LOW`: -8 dB ở 80 Hz, -5 ở 150, -2,5 ở 250). Tay
+trái vẫn từ C3: thử từ D3 hay E3 thì dưới các giai điệu này tay trái hay chỉ còn một nốt để đưa (77 và 140 trên 630
+hợp âm, so với 25). Mười bài chậm lại 4 bpm (46-52). Các kiểu khác giữ nguyên (đã so MIDI của 25 bài khác: không đổi).
