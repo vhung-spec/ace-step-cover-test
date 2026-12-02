@@ -713,3 +713,12 @@ Sau vòng 46, đo bản thu chính thức: so với độ to cả bài, âm tr�
 thấp hơn ở tám bài; riêng "Nghĩ ngợi trước khi ngủ" có chỗ to nhất cao hơn (+6,2 dB so với độ to cả bài, các bài khác
 +3,2 đến +5,2), ở những chỗ giai điệu (A4, C#5) và nốt C#4 của tay trái gõ cùng lúc ở mức 37-40. Bài này riêng không
 phím nào mạnh quá 36 (`velocity_cap` trong bài); chín bài kia giữ nguyên.
+
+Người dùng: "tôi muốn âm thanh nhẹ nhàng hơn nữa, dịu hơn nữa, và bạn chỉ làm mẫu 2 bài để tôi nghe nhanh" (vòng 47).
+`thu-vien-ngu` sửa lại: mọi phím gõ khẽ hơn (giai điệu 26-40 và không còn bị giữ ở mức 30 mà ở 24, theo khoá mới
+`melody_floor`; tay trái khẽ hơn 8; không phím nào mạnh quá 36; hợp âm cuối 24), để đàn grand vang bằng các mẫu khẽ,
+tối hơn; tiếng búa mềm hơn nữa (50 ms); đỉnh tiếng đàn tròn hơn (lọc từ 2,6 kHz thay vì 3,6, và `EQ_SOFTER`: dải cao
+giảm thêm 2 dB ở 2 kHz, 4 dB ở 5 kHz); âm trầm, tiếng vọng và phòng giữ nguyên. Đo MIDI mười bài: giai điệu 29 / 34 /
+36 (trung vị, 95 %, cao nhất), tay trái 26 / 33 / 36, không hai nốt cách nửa cung ngân cùng lúc. Làm mẫu trước hai bài:
+"Trà một người" và "Nghĩ ngợi trước khi ngủ". Các kiểu khác giữ nguyên (đã so MIDI và cách trộn của 145 bài khác:
+không đổi).

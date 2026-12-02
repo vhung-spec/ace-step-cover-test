@@ -54,6 +54,7 @@ A piece is a short score, the shape an AI composer is asked to write:
   above it (6); bass_soft: the flow's bass, wherever struck, this much
   softer (0); melody_swell: how much the tune swells with each phrase (6,
   velocity); melody_lift: how much louder a higher note (0.7 a semitone);
+  melody_floor: the softest the tune is struck (30);
 - pedal_steps: with vary, the pedal also taken again as the tune steps onto a
   note next to one the pedal still holds, so the two do not beat (a buzz);
 - texture, the piano's left hand: arp (broken chords in eighths, up and
@@ -476,6 +477,17 @@ EQ_SOFT_LOW = [(80, -8), (150, -5), (250, -2.5), (400, 0), (700, 0), (1200, -1.5
 STYLES["thu-vien-ngu"] = STYLES["thu-vien-ngu"] | {
     "bass_accent": 0, "bass_soft": 5, "melody_swell": 3, "melody_lift": 0.35, "velocity_cap": 40,
     "piano_tone": STYLES["thu-vien-ngu"]["piano_tone"] | {"eq": [list(q) for q in EQ_SOFT_LOW], "attack": 0.03}}
+# Gentler still, softer still ("tôi muốn âm thanh nhẹ nhàng hơn nữa, dịu hơn nữa"): every key struck softer (the tune
+# 26-40, no longer held up at 30 but at 24; the left hand 8 softer; no key harder than 36; the last chord 24), so
+# the grand speaks from its softer, darker samples; the strike softer again (50 ms); the top rounded further (from
+# 2.6 kHz, not 3.6, and EQ_SOFTER: the highs eased 2 dB more at 2 kHz, 4 at 5 kHz), the lows as before; the echo
+# and the room unchanged.
+EQ_SOFTER = [(80, -8), (150, -5), (250, -2.5), (400, 0), (700, 0), (1200, -2), (2000, -6.5), (3000, -10.5),
+             (5000, -16), (8000, -20)]
+STYLES["thu-vien-ngu"] = STYLES["thu-vien-ngu"] | {
+    "melody_velocity": [26, 40], "melody_floor": 24, "lh_soft": 8, "velocity_cap": 36, "ending_velocity": 24,
+    "piano_tone": STYLES["thu-vien-ngu"]["piano_tone"] | {"eq": [list(q) for q in EQ_SOFTER], "attack": 0.05,
+                                                          "lowpass": 2600}}
 
 # How loud each part sits against the piano (dB while it plays).
 ROLES = {"piano": 0.0, "bass": -9.0, "melody2": -6.0, "pad": -12.0, "low": -13.0, "drone": -15.0}
@@ -718,7 +730,7 @@ def play_melody_human(piece: Piece, piano: Part) -> None:
     for tick, notes, length in on_piano:
         section = piece.section_at(tick)
         position = piece.phrase_at(tick)[3]
-        velocity = max(30, soft + (loud - soft) * section.get("dyn", 0.4)
+        velocity = max(piece.score.get("melody_floor", 30), soft + (loud - soft) * section.get("dyn", 0.4)
                        + piece.score.get("melody_swell", 6) * phrase_shape(position)
                        + a * piece.score.get("melody_lift", 0.7) * (max(notes) - middle) + piece.hrng.gauss(0, 3 * a))
         late = piece.ms(20 * a if tick in firsts else -12 * a) + piece.ms(piece.hrng.gauss(0, 7 * a))
