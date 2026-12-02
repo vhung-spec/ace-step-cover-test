@@ -708,3 +708,8 @@ theo câu một nửa (`melody_swell` 3) và nốt cao nổi một nửa (`melod
 (`velocity_cap`), tiếng búa mềm hơn (30 ms), âm trầm giảm thêm (`EQ_SOFT_LOW`: -8 dB ở 80 Hz, -5 ở 150, -2,5 ở 250). Tay
 trái vẫn từ C3: thử từ D3 hay E3 thì dưới các giai điệu này tay trái hay chỉ còn một nốt để đưa (77 và 140 trên 630
 hợp âm, so với 25). Mười bài chậm lại 4 bpm (46-52). Các kiểu khác giữ nguyên (đã so MIDI của 25 bài khác: không đổi).
+
+Sau vòng 46, đo bản thu chính thức: so với độ to cả bài, âm trầm dưới 200 Hz giảm 3-5 dB ở cả mười bài, chỗ to nhất
+thấp hơn ở tám bài; riêng "Nghĩ ngợi trước khi ngủ" có chỗ to nhất cao hơn (+6,2 dB so với độ to cả bài, các bài khác
++3,2 đến +5,2), ở những chỗ giai điệu (A4, C#5) và nốt C#4 của tay trái gõ cùng lúc ở mức 37-40. Bài này riêng không
+phím nào mạnh quá 36 (`velocity_cap` trong bài); chín bài kia giữ nguyên.
