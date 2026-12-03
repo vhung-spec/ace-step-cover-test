@@ -729,3 +729,11 @@ Người dùng, sau khi nghe hai bài mẫu: "Muốn dịu hơn nữa" (vòng 48
 tròn hơn nữa (lọc từ 2 kHz, và `EQ_SOFTEST`: dải cao giảm thêm 1,5 dB ở 2 kHz, 3 dB ở 5 kHz); âm trầm, tiếng vọng và
 phòng giữ nguyên. "Nghĩ ngợi trước khi ngủ" cũng hạ mức riêng của bài xuống 33. Đo MIDI mười bài: giai điệu 26 / 32 /
 33, tay trái 24 / 31 / 33. Lại làm mẫu hai bài ấy trước. Các kiểu khác giữ nguyên (đã so MIDI và cách trộn: không đổi).
+
+Người dùng, sau hai bài mẫu vòng 48: "tôi thấy là do sound piano chưa dịu, hãy đổi sang loại sound khác dịu hơn" (vòng
+49). Ba mẫu ngắn (khoảng 2 phút: mở đầu, đoạn đầu, đoạn giữa Fa trưởng và đoạn kết của "Trà cho một người"), cùng nốt,
+cùng tiếng vọng và phòng của album, mỗi mẫu một tiếng đàn khác: A `tra-mot-nguoi-mau-a`, đàn mô phỏng piano dạ
+`model-dream` (tiếng M2 người dùng đã chọn cho "Đêm dịu"); B `tra-mot-nguoi-mau-b`, piano dạ grand ấm `model-grand`; hai
+mẫu này gõ ở lớp giữa của đàn mô phỏng (37-52, cách gõ của album nâng lên 14, giữ khoảng cách giữa các nốt), giữ màu
+tiếng của đàn, chỉ giảm âm trầm; C `tra-mot-nguoi-mau-c`, grand Kawai của VCSL (CC0), ấm hơn Salamander, chỉnh như
+vòng 47. Người dùng chọn xong thì cả album đổi theo và bỏ ba mẫu này.
