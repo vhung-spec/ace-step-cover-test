@@ -745,3 +745,30 @@ vòng 48, bỏ ba mẫu A, B, C. Đo lại thì bài 9 ("Nghĩ ngợi trước k
 giữ nguyên màu tiếng của kiểu), tính từ phổ của bản thu vòng 46 đổi theo màu tiếng vòng 48 sao cho cả dải 1-2 kHz và
 2-4 kHz không vượt bài 9: "Trà cho một người" -4 dB, "Căn hộ lặng im" -3, "Đèn đường qua rèm" và "Một mình cũng ổn"
 -2,5, "Bóng trên trần" -2, "Ô cửa sáng đèn" -1,5; ba bài kia vốn đã tối bằng hoặc hơn bài 9, giữ nguyên.
+
+## Album 10, "Songs the Night Remembers / Những khúc ca đêm còn nhớ": giai điệu hay hơn (vòng 51)
+
+Người dùng: "sáng tác thêm album mới giai điệu hay hơn". Âm thanh giữ đúng album 9 người dùng đã duyệt (`thu-vien-ngu`:
+grand Salamander gõ khẽ, tay trái từ C3 lắc đều `flow`, mỗi bài không sáng hơn "Nghĩ ngợi trước khi ngủ"); thay đổi là
+cách viết giai điệu. Giai điệu album 9 gần như chỉ có nốt đen và nốt trắng chấm (2+1 hay 3 phách), ít nốt ngoài hợp âm,
+câu ngắn lặp lại. Album 10 viết mỗi bài như một bài hát:
+
+- một ý nhạc chính (motif) có nhịp riêng dễ nhớ (nốt nghịch phách, chấm dôi, móc đơn đi lên), nhắc lại và chuyển cao độ
+  (sequence);
+- câu hỏi, câu đáp: bốn ô đầu dừng lơ lửng (trên hợp âm át hay giọng trưởng song song), bốn ô sau về chủ âm;
+- bước nhảy quãng 6 hay quãng 4 đi lên rồi đi xuống từng bậc, nốt treo và nốt dựa trên phách mạnh tan xuống (Asus4 về
+  A7, nốt 11 về nốt 3), mỗi đoạn một đỉnh duy nhất;
+- đoạn tương phản ở giọng trưởng song song, điệp khúc trở lại ba bốn lần, lần sau hát bè quãng ba, quãng sáu ở các nốt
+  dài; kết bài nhắc lại ý chính, chậm dần.
+
+Độ mạnh vẫn đều (0,23-0,29), không cao trào lớn. Làm mẫu trước hai bài, mỗi bài một nhịp:
+
+| Bài | Giọng, nhịp | Hình thức | Ý chính |
+|---|---|---|---|
+| `gui-nguoi-phuong-xa` (A Song for Someone Far Away / Bài hát gửi người phương xa) | Rê thứ, 50 bpm | Dạo, phiên khúc, điệp khúc, phiên khúc, điệp khúc bè, cầu Ebmaj7, điệp khúc, kết | Điệp khúc nhảy quãng 6 lên trên phách hai rồi đi xuống (A-F-E-D), một Son cao duy nhất |
+| `valse-radio-cu` (A Waltz on the Old Radio / Khúc valse trên radio cũ) | Son thứ, nhịp ba, 50 bpm | A, A', B, B', A bè, A', B, A, kết | Ba bậc lên rồi nhảy quãng 4 tới Mib dài (G-A-Bb, Eb); đoạn giữa Sib trưởng hát sau phách đầu |
+
+Bài nhịp bốn của album 9 đều cần hạ dải cao (trung bình 2,2 dB), bài nhịp ba thì không, nên "Bài hát gửi người phương xa"
+hạ sẵn 2,5 dB từ 1 kHz (`piano_shelf`); sẽ đo lại sau khi thu. Đã soát: không nốt nào dưới C3, MIDI gõ như album 9 (giai
+điệu trung vị 26-27, cao nhất 33), không hai nốt cách nửa cung ngân cùng lúc quá nửa phách (một chỗ đã sửa trong
+`valse-radio-cu`: Mib5 trên Ebmaj7 chạm Rê4 của tay trái, đổi thành Rê5).

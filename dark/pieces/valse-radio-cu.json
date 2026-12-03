@@ -1,0 +1,90 @@
+{
+  "title": "Khúc valse trên radio cũ",
+  "about": "Round 51 (\"sáng tác thêm album mới giai điệu hay hơn\"), album 10, Songs the Night Remembers: A Waltz on the Old Radio, a slow waltz heard late at night on an old set. G minor in 3/4 at 50 bpm. The tune climbs three steps and leaps a fourth to a long E-flat over C minor (G-A-Bb, Eb), turns around D and falls to A over D (the question); then climbs again and leaps a sixth to the high G over E-flat major seven, and walks down the scale to G (the answer). The middle, in B-flat, sings after the bar's first beat as a waltz does, a line falling by step (G-F-Eb-D, Eb-D-C) and coming back to D7. The theme returns with its long notes in thirds and sixths, then plainer, and the ending takes its first bars once more, the high G once more over E-flat, and walks down C-Bb-A to G. On the sound of Small Hours Alone (thu-vien-ngu), the left hand rocking without a break (flow). An original tune.",
+  "style": "thu-vien-ngu",
+  "bpm": 50,
+  "beats": 3,
+  "sections": [
+    {
+      "bars": 4,
+      "chords": "Gm | Ebmaj7 | Cm | D",
+      "melody": "r:3 | r:3 | r:3 | r:3",
+      "texture": "flow",
+      "dyn": 0.23,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Gm | Cm | Bb | D | Gm | Ebmaj7 | Cm7:2 D7:1 | Gm",
+      "melody": "G4:1.5 A4:0.5 Bb4:1 | Eb5:3 | D5:0.5 Eb5:0.5 D5:0.5 C5:0.5 Bb4:1 | A4:3 | G4:1.5 A4:0.5 Bb4:1 | G5:3 | F5:1.5 Eb5:0.5 D5:0.5 C5:0.5 | Bb4:1.5 A4:0.5 G4:1",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Gm | Cm | Bb | D | Gm | Ebmaj7 | Cm7:2 D7:1 | Gm",
+      "melody": "G4:1.5 A4:0.5 Bb4:1 | Eb5:2 D5:0.5 C5:0.5 | D5:0.5 Eb5:0.5 D5:0.5 C5:0.5 Bb4:1 | A4:2 G4:0.5 F#4:0.5 | G4:1.5 A4:0.5 Bb4:1 | G5:2 F5:0.5 D5:0.5 | F5:1.5 Eb5:0.5 D5:0.5 C5:0.5 | Bb4:1.5 A4:0.5 G4:1",
+      "texture": "flow",
+      "dyn": 0.27,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Ebmaj7 | Bb/D | Cm7 | F | Ebmaj7 | Bb/D | Cm7 | D7",
+      "melody": "r:1 G5:2 | F5:1.5 Eb5:0.5 D5:1 | r:1 Eb5:2 | D5:1 C5:2 | r:1 G5:2 | F5:1.5 Eb5:0.5 D5:1 | Eb5:1 D5:1 C5:1 | D5:1.5 C5:0.5 A4:1",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Ebmaj7 | Bb/D | Cm7 | F | Ebmaj7 | Bb/D | Cm7:2 D7:1 | Gm",
+      "melody": "r:1 G5:1.5 F5:0.5 | F5:1.5 Eb5:0.5 D5:1 | r:1 Eb5:1.5 D5:0.5 | D5:1 C5:2 | r:1 Bb4+G5:2 | A4+F5:1.5 Eb5:0.5 D5:1 | Eb5:1 D5:1 C5:0.5 A4:0.5 | G4:3",
+      "texture": "flow",
+      "dyn": 0.29,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Gm | Cm | Bb | D | Gm | Ebmaj7 | Cm7:2 D7:1 | Gm",
+      "melody": "G4:1.5 A4:0.5 Bb4:1 | C5+Eb5:3 | D5:0.5 Eb5:0.5 D5:0.5 C5:0.5 Bb4:1 | A4:3 | G4:1.5 A4:0.5 Bb4:1 | Bb4+G5:3 | F5:1.5 Eb5:0.5 D5:0.5 C5:0.5 | Bb4:1.5 A4:0.5 G4:1",
+      "texture": "flow",
+      "dyn": 0.27,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Gm | Cm | Bb | D | Gm | Ebmaj7 | Cm7:2 D7:1 | Gm",
+      "melody": "G4:1.5 A4:0.5 Bb4:1 | Eb5:2 D5:0.5 C5:0.5 | D5:0.5 Eb5:0.5 D5:0.5 C5:0.5 Bb4:1 | A4:2 G4:0.5 F#4:0.5 | G4:1.5 A4:0.5 Bb4:1 | G5:2 F5:0.5 D5:0.5 | F5:1.5 Eb5:0.5 D5:0.5 C5:0.5 | Bb4:1.5 A4:0.5 G4:1",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Ebmaj7 | Bb/D | Cm7 | F | Ebmaj7 | Bb/D | Cm7 | D7",
+      "melody": "r:1 G5:2 | F5:1.5 Eb5:0.5 D5:1 | r:1 Eb5:2 | D5:1 C5:2 | r:1 G5:2 | F5:1.5 Eb5:0.5 D5:1 | Eb5:1 D5:1 C5:1 | D5:1.5 C5:0.5 A4:1",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Gm | Cm | Bb | D | Gm | Ebmaj7 | Cm7:2 D7:1 | Gm",
+      "melody": "G4:1.5 A4:0.5 Bb4:1 | Eb5:3 | D5:1.5 C5:0.5 Bb4:1 | A4:3 | G4:1.5 A4:0.5 Bb4:1 | G5:3 | F5:1.5 Eb5:0.5 D5:1 | Bb4:1.5 A4:0.5 G4:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Gm | Cm | Gm | D | Ebmaj7 | Cm6 | D7 | Gm",
+      "melody": "G4:1.5 A4:0.5 Bb4:1 | Eb5:3 | D5:1.5 C5:0.5 Bb4:1 | A4:3 | r:1 G5:2 | Eb5:1.5 D5:0.5 C5:1 | C5:1.5 Bb4:0.5 A4:1 | G4:3",
+      "texture": "flow",
+      "dyn": 0.23,
+      "layers": [],
+      "rit": true
+    }
+  ]
+}
