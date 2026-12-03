@@ -488,6 +488,16 @@ STYLES["thu-vien-ngu"] = STYLES["thu-vien-ngu"] | {
     "melody_velocity": [26, 40], "melody_floor": 24, "lh_soft": 8, "velocity_cap": 36, "ending_velocity": 24,
     "piano_tone": STYLES["thu-vien-ngu"]["piano_tone"] | {"eq": [list(q) for q in EQ_SOFTER], "attack": 0.05,
                                                           "lowpass": 2600}}
+# Gentler again ("Muốn dịu hơn nữa", of the two pieces played that way): struck softer again (the tune 24-36, held up
+# at 22; the left hand 10 softer; no key harder than 33; the last chord 22), the strike softer again (80 ms), the top
+# rounded further (from 2 kHz, and EQ_SOFTEST: the highs eased 1.5 dB more at 2 kHz, 3 at 5 kHz); the lows, the echo
+# and the room as before.
+EQ_SOFTEST = [(80, -8), (150, -5), (250, -2.5), (400, 0), (700, 0), (1200, -2.5), (2000, -8), (3000, -12.5),
+              (5000, -19), (8000, -24)]
+STYLES["thu-vien-ngu"] = STYLES["thu-vien-ngu"] | {
+    "melody_velocity": [24, 36], "melody_floor": 22, "lh_soft": 10, "velocity_cap": 33, "ending_velocity": 22,
+    "piano_tone": STYLES["thu-vien-ngu"]["piano_tone"] | {"eq": [list(q) for q in EQ_SOFTEST], "attack": 0.08,
+                                                          "lowpass": 2000}}
 
 # How loud each part sits against the piano (dB while it plays).
 ROLES = {"piano": 0.0, "bass": -9.0, "melody2": -6.0, "pad": -12.0, "low": -13.0, "drone": -15.0}

@@ -722,3 +722,10 @@ giảm thêm 2 dB ở 2 kHz, 4 dB ở 5 kHz); âm trầm, tiếng vọng và ph�
 36 (trung vị, 95 %, cao nhất), tay trái 26 / 33 / 36, không hai nốt cách nửa cung ngân cùng lúc. Làm mẫu trước hai bài:
 "Trà một người" và "Nghĩ ngợi trước khi ngủ". Các kiểu khác giữ nguyên (đã so MIDI và cách trộn của 145 bài khác:
 không đổi).
+
+Người dùng, sau khi nghe hai bài mẫu: "Muốn dịu hơn nữa" (vòng 48). Đo hai bài mẫu vòng 47: dải 2-4 kHz giảm 4,6-4,9 dB,
+4-8 kHz giảm 5,5 dB, tiếng xì ở chỗ lặng không tăng. `thu-vien-ngu` sửa lại: gõ khẽ hơn nữa (giai điệu 24-36, giữ ở
+22; tay trái khẽ hơn 10; không phím nào mạnh quá 33; hợp âm cuối 22), tiếng búa mềm hơn nữa (80 ms), đỉnh tiếng đàn
+tròn hơn nữa (lọc từ 2 kHz, và `EQ_SOFTEST`: dải cao giảm thêm 1,5 dB ở 2 kHz, 3 dB ở 5 kHz); âm trầm, tiếng vọng và
+phòng giữ nguyên. "Nghĩ ngợi trước khi ngủ" cũng hạ mức riêng của bài xuống 33. Đo MIDI mười bài: giai điệu 26 / 32 /
+33, tay trái 24 / 31 / 33. Lại làm mẫu hai bài ấy trước. Các kiểu khác giữ nguyên (đã so MIDI và cách trộn: không đổi).
