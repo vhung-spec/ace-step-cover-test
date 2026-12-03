@@ -737,3 +737,11 @@ cùng tiếng vọng và phòng của album, mỗi mẫu một tiếng đàn kh�
 mẫu này gõ ở lớp giữa của đàn mô phỏng (37-52, cách gõ của album nâng lên 14, giữ khoảng cách giữa các nốt), giữ màu
 tiếng của đàn, chỉ giảm âm trầm; C `tra-mot-nguoi-mau-c`, grand Kawai của VCSL (CC0), ấm hơn Salamander, chỉnh như
 vòng 47. Người dùng chọn xong thì cả album đổi theo và bỏ ba mẫu này.
+
+Người dùng, sau ba mẫu: "tôi vẫn thích sound cũ hơn, nhưng nhẹ nhàng như bài 9" (vòng 50). Giữ grand Salamander như
+vòng 48, bỏ ba mẫu A, B, C. Đo lại thì bài 9 ("Nghĩ ngợi trước khi ngủ") không thưa nốt hơn hay đều hơn các bài khác
+(1,5-1,9 nốt một giây như cả album) mà tối hơn: ở bản thu vòng 48, dải 2-4 kHz của "Trà cho một người" sáng hơn bài 9
+3,7 dB. Mỗi bài giờ được chỉnh để không sáng hơn bài 9, bằng một dải cao hạ từ 1 kHz (khoá mới `piano_shelf` trong bài,
+giữ nguyên màu tiếng của kiểu), tính từ phổ của bản thu vòng 46 đổi theo màu tiếng vòng 48 sao cho cả dải 1-2 kHz và
+2-4 kHz không vượt bài 9: "Trà cho một người" -4 dB, "Căn hộ lặng im" -3, "Đèn đường qua rèm" và "Một mình cũng ổn"
+-2,5, "Bóng trên trần" -2, "Ô cửa sáng đèn" -1,5; ba bài kia vốn đã tối bằng hoặc hơn bài 9, giữ nguyên.

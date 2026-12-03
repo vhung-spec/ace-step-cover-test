@@ -55,6 +55,7 @@ A piece is a short score, the shape an AI composer is asked to write:
   softer (0); melody_swell: how much the tune swells with each phrase (6,
   velocity); melody_lift: how much louder a higher note (0.7 a semitone);
   melody_floor: the softest the tune is struck (30);
+- piano_shelf: [Hz, dB], a high shelf on the piano for this piece alone (its style's tone kept);
 - pedal_steps: with vary, the pedal also taken again as the tune steps onto a
   note next to one the pedal still holds, so the two do not beat (a buzz);
 - texture, the piano's left hand: arp (broken chords in eighths, up and
@@ -1389,6 +1390,8 @@ def compose(score: dict, folder: Path) -> str:
     piano.cap = score.get("velocity_cap", 127)
     if score.get("piano_tone"):
         piano.tone.update(score["piano_tone"])
+    if score.get("piano_shelf"):  # a piece's own high shelf (Hz, dB) on top of its style's tone
+        piano.tone["shelf"] = list(score["piano_shelf"])
     play_melody(piece, piano)
     left_hand(piece, piano)
     layers(piece)
