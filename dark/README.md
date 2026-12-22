@@ -843,3 +843,25 @@ một tập lệnh trong máy làm việc (`gen_da2.py`), rồi dò như năm b�
 Đã soát: không vòng hợp âm phổ biến nào (ba chỗ đã đổi ở chỗ nối các đoạn: valse dùng Gm/Bb thay Bbmaj7, giữ bass đi xuống;
 "Trang sách" Am9-D7 thay Cmaj7-D7 trước đoạn Mi thứ; "Tiếng đàn phòng bên" đoạn giữa bắt đầu Bm9; "Lá thư" Fm7/Ab thay
 Abmaj7, giữ bass), không hai nốt cách nửa cung ngân cùng lúc, tay trái từ C3, mỗi bài 4:30-4:50.
+
+## Album "Candlelight and Old Pages / Ánh nến và trang sách cũ": mười bài Dark Academia (vòng 56)
+
+Người dùng: "hãy đóng gói 10 bài thành 1 album". Mười bài của vòng 52-55, đều bản gần tai `hoc-duong` người dùng chọn, giữ
+thứ tự như trên trang nghe (bài 1-10), kết bằng bài giọng trưởng "Lá thư niêm sáp". Tệp WAV lấy nguyên mẫu từ bản thu FLAC
+(16-bit, 44,1 kHz, đã ở -16 LUFS, đỉnh thật -1,5 dBTP, nên không đổi một mẫu nào), thẻ chỉ có tên bài; tổng 45:55, hai phần
+zip (dưới 400 MiB mỗi phần, phần nào cũng có bìa và Tracklist). Bìa vẽ mới bằng SVG (không ảnh chụp, không tranh của ai):
+bàn học đêm, ngọn nến, chồng sách với lọ mực, lá thư niêm sáp, cuốn sách mở và cây bút máy, kệ sách, cửa sổ vòm có trăng
+khuyết. Ghi công Salamander Grand Piano (Alexander Holm, CC BY 3.0) trong Tracklist.
+
+| Số | English title | Tên tiếng Việt | Giọng | BPM | Dài |
+|---|---|---|---|---|---|
+| 01 | Candlelight Study | Bàn học dưới ánh nến | E minor | 56 | 4:36 |
+| 02 | The Archivist's Waltz | Khúc valse thư khố | A minor, 3/4 | 54 | 4:38 |
+| 03 | Autumn in the Old Courtyard | Mùa thu sân trường cũ | B minor | 56 | 4:36 |
+| 04 | Margins of an Old Book | Ghi chú bên lề sách cũ | F major, 3/4 | 50 | 4:30 |
+| 05 | The Fountain Pen at Midnight | Ngòi bút lúc nửa đêm | G minor | 56 | 4:36 |
+| 06 | Chess by the Window | Ván cờ bên cửa sổ | A minor | 58 | 4:27 |
+| 07 | A Waltz for a Rainy Afternoon | Valse chiều mưa | D minor, 3/4 | 56 | 4:29 |
+| 08 | Pages in the Wind | Trang sách lật trong gió | G major, 3/4 | 56 | 4:29 |
+| 09 | Music from the Next Room | Tiếng đàn phòng bên | F# minor | 54 | 4:47 |
+| 10 | A Letter Sealed with Wax | Lá thư niêm sáp | Eb major | 54 | 4:47 |
