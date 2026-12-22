@@ -535,6 +535,30 @@ STYLES["nghe-si"] = {
     "piano_tone": {"release_db": -60, "pedal_noise": False, "width": 0.85, "attack": 0.015,
                    "eq": [list(q) for q in EQ_ARTIST]}}
 
+# The same player on a felted upright, near, in a deep room (round 58; the user, after hearing the piece beside the
+# reference: "Dark Academia Ambient Neoclassical Piano: intimate, melancholic, mysterious, comforting, understated,
+# emotionally restrained ... piano mềm hơn, tối hơn, ấm hơn, giảm tiếng búa đàn và độ sắc của nốt cao, bass nhẹ hơn,
+# không gian sâu và tự nhiên hơn, thử Felt Piano hoặc Soft Upright"): VCSL's Yamaha upright (CC0), its soft samples only,
+# answering touch less (veltrack 65), under it the Salamander at its softest layers (4 dB down, retuned to sit with it),
+# which gives the upright's one layer the small differences of a real instrument (LAION CLAP's "robotic, mechanical MIDI
+# piano" 0.47 for the upright alone, 0.41 for the two, "understated, restrained piano" 0.61 and 0.63; the piece as first
+# played 0.61); the strike eased (20-30 ms), warm under 350 Hz but nothing piled up under 100, dark from 1 kHz, a breath
+# of air left above 5 kHz (cut off there, it turned lifeless); the deep hall of render_samples.deep_ir, no bass sent in.
+FELT = [(60, -2), (100, 1.5), (150, 2.5), (250, 2.5), (350, 1.5), (500, 0), (700, -0.5), (1000, -2.5), (1500, -5), (2500, -5),
+        (4000, 1), (6000, 7), (9000, 7), (12000, 0)]
+UNDER_FELT = [(60, -6), (100, -3), (200, 0.5), (350, 1), (500, 0.5), (700, 0), (1000, -2.5), (1500, -5), (2500, -6), (4000, -2),
+              (6000, 3), (9000, 3), (12000, 0)]
+STYLES["nghe-si-ni"] = {
+    "piano": "upright", "loudness": -16, "balance_db": 0.0, "piano_reverb": 0.27,
+    "room": {"rt60": 3.4, "wet": 1.0, "kind": "deep", "predelay": 0.032, "early": 0.3, "highpass": 180},
+    "piano_tone": {"release_db": -60, "attack": 0.02, "width": 0.78, "veltrack": 65, "eq": [list(q) for q in FELT]},
+    "piano_layer": "salamander", "gains": {"piano-layer": 2.0},
+    "piano_layer_tone": {"release_db": -60, "pedal_noise": False, "attack": 0.03, "width": 0.8, "soft_layers": 0.4,
+                         "retuned": True, "eq": [list(q) for q in UNDER_FELT]}}
+
+# The strings a performed piece may have behind the piano (a section's voices of these names): instrument, pan.
+BEHIND = {"cello": ("cellos-dark", -0.25), "viola": ("violas-dark", 0.25)}
+
 # How loud each part sits against the piano (dB while it plays).
 ROLES = {"piano": 0.0, "bass": -9.0, "melody2": -6.0, "pad": -12.0, "low": -13.0, "drone": -15.0}
 
@@ -1455,6 +1479,9 @@ def ending(piece: Piece, piano: Part) -> None:
 
 
 def compose(score: dict, folder: Path) -> str:
+    while score.get("like"):  # another piece again, with only what this one says changed
+        base = json.loads((PIECES / f"{score['like']}.json").read_text())
+        score = base | {k: v for k, v in score.items() if k != "like"} | ({"like": base["like"]} if "like" in base else {})
     score = STYLES.get(score.get("style"), {}) | score  # the piece's own settings win
     if score.get("perform") is not None:  # written out note by note for two hands: perform.py plays it
         return compose_performed(score, folder)
@@ -1484,7 +1511,8 @@ def compose(score: dict, folder: Path) -> str:
 
 
 def compose_performed(score: dict, folder: Path) -> str:
-    """A piece written out for two hands (perform.py), on the piano alone, its MIDI's ticks milliseconds."""
+    """A piece written out for two hands (perform.py), on the piano (a second one, piano_layer, may double it, and
+    strings may stand behind it), its MIDI's ticks milliseconds."""
     piano = Part(score.get("piano", "salamander"), "piano", 0.0, score.get("piano_reverb", 0.35))
     piano.cap = score.get("velocity_cap", 127)
     piano.tone.update(score.get("piano_tone") or {})
@@ -1493,9 +1521,21 @@ def compose_performed(score: dict, folder: Path) -> str:
     if score.get("piano_echo"):  # its time in seconds here, as the tempo is never still
         piano.tone["echo"] = dict(score["piano_echo"])
     played = perform.play(score, piano)
-    write_piece(score, {"piano": piano}, [(0, 125)], 4, folder)
+    parts = {"piano": piano}
+    if score.get("piano_layer"):
+        double = Part(score["piano_layer"], "melody2", 0.0, score.get("piano_reverb", 0.35))
+        double.notes, double.pedal, double.cap = list(piano.notes), list(piano.pedal), piano.cap
+        double.tone.update(score.get("piano_layer_tone") or {})
+        parts["piano-layer"] = double
+    for name, (instrument, pan) in BEHIND.items():
+        notes = [n for n in played.strings if n.voice == name]
+        if notes:
+            parts[name] = Part(instrument, "pad", pan, score.get("strings_reverb", 0.45))
+            played.bow(notes, parts[name])
+    write_piece(score, parts, [(0, 125)], 4, folder)
     bars = sum(s["bars"] for s in score["sections"])
-    return f"{folder.name}: performed, {bars} bars, {played.time(played.end):.0f} s, {len(piano.notes)} notes"
+    return (f"{folder.name}: performed, {bars} bars, {played.time(played.end):.0f} s, {len(piano.notes)} notes, "
+            f"parts {', '.join(parts)}")
 
 
 def write_piece(score: dict, parts: dict, tempos: list, beats: int, folder: Path) -> None:
@@ -1510,7 +1550,8 @@ def write_piece(score: dict, parts: dict, tempos: list, beats: int, folder: Path
                       "reverb": part.reverb, "tone": part.tone | score.get("tones", {}).get(name, {}),
                       "notes": len(part.notes)})
     room = score.get("room", {"rt60": 1.2})
-    mix = {"hall": {"rt60": room["rt60"], "wet": room.get("wet", 1.0)}, "parts": sheet,
+    mix = {"hall": {"rt60": room["rt60"], "wet": room.get("wet", 1.0)}
+           | {k: room[k] for k in ("kind", "predelay", "early", "highpass") if k in room}, "parts": sheet,
            "master": {"tone": 0.0, "air": 0.0, "width": 0.0, "level": 0.0}
            | ({"balance": score["balance_db"]} if score.get("balance_db") is not None else {})}
     if score.get("noise_db") is not None:

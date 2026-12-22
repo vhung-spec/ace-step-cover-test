@@ -886,3 +886,22 @@ bài trước 6), mỗi lần trở lại đổi cách đệm.
   Rê, mỗi ngọn sáng thêm một quãng ba; chủ đề ở quãng tám; câu chạy rơi xuống một nốt Si), quảng trường (bè hợp xướng Mi
   trưởng quanh nốt Si đó), tuyết (giai điệu ở tay trái), nhớ lại (như hộp nhạc), ngọn đèn cuối: nốt cuối cùng mới là Đô
   trưởng. 167 bài cũ soạn ra y như trước.
+
+## Ba bản V2 của "Người thắp đèn cuối cùng": piano nỉ, tiết chế, đàn dây rất khẽ (vòng 58)
+
+Người dùng: bản đầu "khá tốt, đặc biệt về sáng tác, hòa âm và khả năng phát triển chủ đề", nhưng còn thiên về Romantic và
+Cinematic; muốn "Dark Academia Ambient Neoclassical Piano: intimate, melancholic, mysterious, comforting, understated,
+emotionally restrained", nghe được ba tiếng liền khi đọc sách. Giữ bản gốc `nguoi-thap-den`, làm ba bản cùng độ lớn
+(-16 LUFS):
+
+- `nguoi-thap-den-v2a`: MIDI y nguyên từng byte (`"like": "nguoi-thap-den"`), chỉ đổi âm thanh sang kiểu `nghe-si-ni`:
+  piano đứng Yamaha của VCSL (CC0) bọc nỉ, chỉ dùng lớp mẫu đánh khẽ, lót dưới 4 dB bằng Salamander ở những lớp khẽ nhất
+  (`soft_layers`, `retuned`), búa êm hơn (20-30 ms), ấm dưới 350 Hz, tối từ 1 kHz, bass không đưa vào phòng; phòng sâu
+  mới `deep` (`render_samples.deep_ir`: tiếng dội từng bức tường của một gian 23 x 14,5 x 8,5 m rồi đuôi vang tắt hai nấc,
+  tính ra chứ không phải bản thu).
+- `nguoi-thap-den-v2b`: âm thanh ấy, viết lại cách đàn: đoạn những ngọn đèn 195 nốt còn 122 (-37 %), không quãng tám, không
+  câu chạy, chủ đề về quãng giữa, có chỗ thở sau mỗi ngọn đèn; đoạn ấy không còn to hơn các đoạn quanh nó (bản gốc to hơn
+  3 dB); bước chân, tuyết, nhớ lại giữ nguyên nốt, chỉ gõ khẽ hơn; giai điệu nổi trên đệm 8 thay vì 11.
+- `nguoi-thap-den-v2c`: V2B y nguyên, thêm một bè dây kéo liền (cello hoặc viola, không bao giờ cả hai), khẽ hơn piano
+  khoảng 18 dB (`strings` theo tên đoạn, `Performance.bow`): cello đi xuống từng bậc, viola giữ nốt chung khi đèn đổi giọng,
+  cello hát chủ đề thấp một quãng tám; đoạn sương, nốt Si đơn độc và nốt cuối để piano một mình.

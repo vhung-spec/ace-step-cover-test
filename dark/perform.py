@@ -22,6 +22,8 @@ runs that start slowly, rush and settle, breaths, holds, a pedal changed just af
 - dyn: the loudness at bars from the section's start (ppp pp p mp mf f), moving evenly between them;
 - bpm, or tempo ("0:72 6:78 9:66", at bars); rubato: how freely (1 as measured on good players); rit: [beats, by]
   the last beats slowing until each lasts that many times as long;
+- voices named cello and viola are bowed, slurred and soft, behind the piano (the piece's "strings": {section name:
+  {"cello": "..."}} adds them to a piece already written);
 - weight: {"T": 6}, a voice touched so much harder in this section (velocity), where the chords carry it;
 - pedal: the voices at whose notes the pedal is changed (the bass unless given); pedal_at: ["15.2"], bar.beat, places
   it is changed as well; roll_ms: how slowly ~ rolls.
@@ -41,7 +43,7 @@ LEVELS = {"ppp": 32, "pp": 36, "p": 41, "mp": 46, "mf": 51, "f": 56, "ff": 64}
 # How each role is touched against the tune, and how much of the tune's own swelling it follows. On the user's
 # reference the top note of a chord was struck 14 harder than the notes inside it, and the bass 7 softer than those.
 ROLES = {"lead": (0, 1.0), "counter": (-6, 0.7), "inner": (-11, 0.6), "bell": (-9, 0.5), "bass": (-12, 0.6)}
-DEFAULT_ROLE = {"S": "lead", "A": "inner", "T": "inner", "B": "bass"}
+DEFAULT_ROLE = {"S": "lead", "A": "inner", "T": "inner", "B": "bass", "cello": "string", "viola": "string"}
 GRID = 24  # the tempo is drawn this many times a beat
 NOTE_CLASSES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 TOKEN = re.compile(r"(?P<grace>\([^)]*\))?(?P<roll>~)?(?P<notes>\{[^}]*\}|<[^>]*>|[^:]+):(?P<length>[\d./]+)(?P<marks>[\^'!>\-]*)")
@@ -87,7 +89,7 @@ class Performance:
         self.score, settings = score, score.get("perform") or {}
         self.settings = settings
         self.rng = random.Random(settings.get("seed", 3))
-        self.notes, self.sections = [], []
+        self.notes, self.sections, self.strings = [], [], []
         at = Fraction(0)
         for number, section in enumerate(score["sections"]):
             beats, bars = section.get("beats", score.get("beats", 4)), section["bars"]
@@ -101,13 +103,16 @@ class Performance:
             for length in phrases:
                 info["phrases"].append((begin, begin + length * beats))
                 begin += length * beats
-            for voice, text in section["voices"].items():
+            voices = section["voices"] | (score.get("strings") or {}).get(section.get("name"), {})
+            for voice, text in voices.items():
                 role = section.get("roles", {}).get(voice, DEFAULT_ROLE.get(voice, "inner"))
                 self.read(voice, role, info, text, at, beats, bars, number)
             at += beats * bars
             info["end"] = float(at)
             self.sections.append(info)
         self.end = float(at)
+        self.strings = [n for n in self.notes if n.role == "string"]  # the piano's playing does not know of them
+        self.notes = [n for n in self.notes if n.role != "string"]
         self.notes.sort(key=lambda n: (n.start, min(n.pitches)))
         self.draw_time()
 
@@ -297,7 +302,8 @@ class Performance:
                 continue
             for j, small in enumerate(note.grace):
                 left = len(note.grace) - j
-                start = now - sum(0.088 + 0.012 * i for i in range(left)) + rng.gauss(0, 0.006)
+                pace = self.settings.get("grace_ms", 88) / 1000
+                start = now - sum(pace + 0.012 * i for i in range(left)) + rng.gauss(0, 0.006)
                 self.strike(part, start, small, velocity - 11 + 2.5 * j + rng.gauss(0, 1.2), now + 0.12 - start)
             chord = sorted(note.pitches)
             step = self.settings.get("roll_ms", 62) / 1000
@@ -337,6 +343,26 @@ class Performance:
         """One key (one still down is let go just before it is struck again: arrange.write_part)."""
         velocity = min(velocity, 50 - 0.4 * (note - 84)) if note >= 84 else velocity  # the top keys stay round
         part.add(1000 * start, note, max(self.settings.get("softest", 27), velocity), 1000 * max(0.09, length))
+
+    def bow(self, notes: list, part) -> None:
+        """A bowed line behind the piano, slurred: each note begins a little before its beat, since it only swells in,
+        and holds into the next (90-160 ms), swelling to its middle and easing off (expression); the line as a whole
+        follows the piano's written loudness."""
+        rng = random.Random(self.settings.get("seed", 3) * 101 + len(notes))
+        for k, note in enumerate(notes):
+            section = note.section
+            start = self.time(note.start) - rng.uniform(0.05, 0.11)
+            after = notes[k + 1] if k + 1 < len(notes) else None
+            joined = after is not None and abs(after.start - note.end) < 0.01
+            stop = self.time(note.end) + (rng.uniform(0.09, 0.16) if joined else -rng.uniform(0.05, 0.15))
+            base = at_curve(section["dyn"], (note.start - section["start"]) / section["beats"])
+            low, high = 62 + 0.6 * (base - LEVELS["p"]), 92 + 0.9 * (base - LEVELS["p"])
+            for step in range(int((stop - start) / 0.05) + 1):
+                x = min(1.0, step * 0.05 / (stop - start))
+                shape = math.sin(math.pi * min(1.0, 0.12 + 0.88 * x)) ** 0.7
+                part.expression.append((round(1000 * (start + 0.05 * step)), round(max(1, min(127, low + (high - low) * shape)))))
+            for p in note.pitches:
+                part.add(1000 * start, p, 58 + rng.gauss(0, 2), 1000 * (stop - start))
 
     def pedal(self, part) -> None:
         """The pedal, as players change it: down through a harmony, let up just as the next is struck (10-45 ms after

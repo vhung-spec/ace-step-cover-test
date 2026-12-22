@@ -89,7 +89,8 @@ def sfz_copy(sfz: Path, part: str, db: float, tone: dict) -> Path:
     false, the pedal's own thump and squeak (played as it goes down and up)
     are left out too. The tone's set_cc ({controller: 0-1}) sets where the
     instrument's controllers start (the Rhodes' stereo width is its mod wheel);
-    its attack (s), if any, softens every note's strike (sfizz's ampeg_attack)."""
+    its attack (s), if any, softens every note's strike (sfizz's ampeg_attack); veltrack, retuned and soft_layers:
+    see below."""
     text = sfz.read_text(errors="replace")
     for cc, value in tone.get("set_cc", {}).items():
         setting = f"set_hdcc{cc}={value:g}"
@@ -115,6 +116,20 @@ def sfz_copy(sfz: Path, part: str, db: float, tone: dict) -> Path:
         text = "".join(g for g in re.split(r"(?=<group>)", text) if "locc64=65" not in g).replace("hicc64=64", "hicc64=127")
     if tone.get("pedal_noise") is False:
         text = "".join(g for g in re.split(r"(?=<group>)", text) if "on_locc64" not in g)
+    if tone.get("veltrack") is not None:  # how much the touch changes the loudness (%; an SFZ's own default is 100)
+        text = text.replace("<global>", f"<global>\namp_veltrack={tone['veltrack']:g}", 1)
+    if tone.get("retuned"):  # the Salamander's keys tuned to one another, to sit with another piano
+        text = text.replace("sw_default=$NATURAL", "sw_default=$RETUNED")
+    if tone.get("soft_layers"):  # the Salamander heard through its softer samples: a touch over 26 picks the layer of
+        # one so much nearer to it (0.4: 60 plays 40's), its loudness still its own; hammer and edge stay away
+        layers = (sfz.parent / "Data" / "notes.txt").read_text()
+        top = lambda v: v if v <= 26 else min(127, int(26 + (v - 26) / tone["soft_layers"]))
+        spread = lambda m: f"lovel={1 if m[1] == '1' else top(int(m[1]) - 1) + 1} hivel={top(int(m[2]))}"
+        layers = re.sub(r"lovel=(\d+) hivel=(\d+)", spread, layers)
+        layers = "\n".join(l for l in layers.splitlines() if "lovel=128" not in l)  # layers no touch reaches
+        named = f"notes.{part}.txt"
+        (sfz.parent / "Data" / named).write_text(layers)
+        text = text.replace('"Data/notes.txt"', f'"Data/{named}"')
     copy = sfz.with_name(f".{sfz.stem}.{part}.{db:+g}dB.sfz")
     copy.write_text(text)
     return copy
@@ -332,6 +347,63 @@ def hall_ir(rt60: float, seconds: float = 4.0, predelay: float = 0.025, seed: in
     return ir / np.sqrt(np.sum(ir ** 2) / 2)
 
 
+# How much of a sound each reflection in the deep hall loses, by frequency (its walls' absorption: plaster, wood and
+# books, curtains taking the highs).
+WALLS = np.array([(63, 0.14), (125, 0.12), (250, 0.11), (500, 0.13), (1000, 0.17), (2000, 0.24), (4000, 0.36), (8000, 0.52),
+                  (16000, 0.7)])
+
+
+@lru_cache
+def deep_ir(rt60: float, seconds: float, predelay: float = 0.03, early: float = 0.5, seed: int = 5,
+            room: tuple = (23.0, 14.5, 8.5)) -> np.ndarray:
+    """Stereo impulse response of a deep, natural hall, made here too (no recording): first the reflections a real room
+    of that size (m) gives, wall by wall (image sources, a piano a third of the way in, two microphones 60 cm apart in
+    front of it), each a little softer, darker and more scattered the more walls it met; then, taking over between
+    50 and 130 ms, the diffuse tail (hall_ir's bands), dying in two steps as coupled spaces do: most of it at rt60, a
+    faint far end (-13 dB) 1.8 times as long. early: how loud the reflections' part is against the tail (energy). It
+    starts predelay (s) after the note, so the piano stays near and the room lies behind it."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * RATE)
+    size, source = np.array(room), np.array([room[0] * 0.34, room[1] * 0.46, 1.1])
+    first = np.zeros((2, int(0.16 * RATE)))
+    freqs = np.fft.rfftfreq(first.shape[1], 1 / RATE)
+    loss = np.interp(np.log2(np.maximum(freqs, 20)), np.log2(WALLS[:, 0]), WALLS[:, 1])
+    layers = {}  # by how many walls were met: the arrivals, before the walls' colour
+    for side, across in ((0, -0.3), (1, 0.3)):
+        ear = source + np.array([4.2, across + 0.15, 1.0])
+        direct = np.linalg.norm(ear - source)
+        spans = [range(-3, 4)] * 3
+        for i in spans[0]:
+            for j in spans[1]:
+                for k in spans[2]:
+                    for flip in range(8):
+                        sign = np.array([1 - 2 * (flip >> b & 1) for b in range(3)])
+                        image = np.array([i, j, k]) * 2 * size + sign * source
+                        met = sum(abs(2 * m + (sg < 0) * -1) if sg < 0 else abs(2 * m) for m, sg in zip((i, j, k), sign))
+                        away = np.linalg.norm(image - ear)
+                        at = int((away - direct) / 343 * RATE)
+                        if met == 0 or at >= first.shape[1] - 1:
+                            continue
+                        layers.setdefault(min(met, 9), np.zeros_like(first))[side, at] += direct / away * rng.choice((-1, 1), p=(0.35, 0.65))
+    for met, arrivals in layers.items():
+        blur = int((0.0004 + 0.0011 * met) * RATE) + 1  # scattered more by each wall
+        grain = rng.standard_normal((2, blur)) * np.exp(-np.arange(blur) / (blur / 3))
+        grain[:, 0] += 2.0
+        grain /= np.sqrt(np.sum(grain ** 2, axis=1, keepdims=True))
+        scattered = np.stack([fftconvolve(arrivals[c], grain[c])[: first.shape[1]] for c in range(2)])
+        first += np.fft.irfft(np.fft.rfft(scattered, axis=-1) * (1 - loss) ** (met / 2), n=first.shape[1], axis=-1)
+    near = hall_ir(rt60, seconds, 0.0, seed)[:, :n]
+    far = hall_ir(1.8 * rt60, seconds, 0.0, seed + 1)[:, :n]
+    tail = near + 10 ** (-13 / 20) * far
+    rise = np.clip((np.arange(n) / RATE - 0.05) / 0.08, 0, 1)
+    tail = tail * np.sin(rise * np.pi / 2) ** 2
+    first = first * np.linspace(1, 0, first.shape[1]) ** 0.5
+    ir = tail / np.sqrt(np.sum(tail ** 2) / 2) * np.sqrt(1 - early)
+    ir[:, : first.shape[1]] += first / np.sqrt(np.sum(first ** 2) / 2) * np.sqrt(early)
+    ir = np.concatenate([np.zeros((2, int(predelay * RATE))), ir], axis=1)
+    return ir / np.sqrt(np.sum(ir ** 2, axis=1, keepdims=True))
+
+
 def noise_bed(n: int, seed: int = 2) -> np.ndarray:
     """A soft, dark hush (pink noise between 120 and 1200 Hz, a different noise
     on each side), as the sleep-music recordings lay under their piano; fading
@@ -418,7 +490,12 @@ def save(audio: np.ndarray, wav: Path) -> None:
 def mix_folder(folder: Path, sfizz: str, libraries: dict, keep_parts: bool, premaster: Path | None = None) -> Path:
     sheet = json.loads((folder / "mix.json").read_text())
     rt60 = sheet["hall"]["rt60"]
-    ir = hall_ir(rt60, seconds=4.0 if rt60 <= 2.8 else 1.5 * rt60)  # a longer hall rings out in full, as in the app
+    seconds = 4.0 if rt60 <= 2.8 else 1.5 * rt60  # a longer hall rings out in full, as in the app
+    hall = sheet["hall"]
+    if hall.get("kind") == "deep":  # a natural room: its walls' reflections, then the tail
+        ir = deep_ir(rt60, 1.7 * rt60, hall.get("predelay", 0.03), hall.get("early", 0.5))
+    else:
+        ir = hall_ir(rt60, seconds=seconds)
     wet_level = sheet["hall"].get("wet", 1.0)  # every part's send into it, times this
 
     def render(entry: dict) -> np.ndarray:
@@ -453,6 +530,8 @@ def mix_folder(folder: Path, sfizz: str, libraries: dict, keep_parts: bool, prem
         if not keep_parts:
             (folder / f"{name}.wav").unlink()
     send = sosfilt(butter(2, 6000, "low", fs=RATE, output="sos"), send, axis=-1)  # no hiss into the hall
+    if hall.get("highpass"):  # nor the bass, which would pile up in a deep room
+        send = sosfilt(butter(2, hall["highpass"], "high", fs=RATE, output="sos"), send, axis=-1)
     wet = np.stack([fftconvolve(send[c], ir[c])[:n] for c in range(2)])
     rumble = butter(2, 30, "high", fs=RATE, output="sos")
     mixed = fade_tail(sosfilt(rumble, dry + wet, axis=-1))
