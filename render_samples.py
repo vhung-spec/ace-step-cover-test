@@ -462,7 +462,8 @@ def mix_folder(folder: Path, sfizz: str, libraries: dict, keep_parts: bool, prem
     unmastered = mixed
     if sheet.get("master"):
         steps = sheet["master"]
-        mixed, report = master.master(mixed, steps["tone"], steps["air"], steps["width"], steps["level"])
+        mixed, report = master.master(mixed, steps["tone"], steps["air"], steps["width"], steps["level"],
+                                       balance_db=steps.get("balance", 1.0))
         print(f"  master: {report}", flush=True)
     meter = pyloudnorm.Meter(RATE)
     lufs = sheet.get("loudness", TARGET_LUFS)  # YouTube plays music at about -14 and never turns a quieter piece up

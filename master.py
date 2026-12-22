@@ -152,9 +152,9 @@ def level(audio: np.ndarray, strength: float, ratio: float = 4.0, most_down: flo
 
 
 def master(audio: np.ndarray, tone_strength: float = 1.0, air_strength: float = 1.0, width_strength: float = 1.0,
-           level_strength: float = 1.0) -> tuple[np.ndarray, str]:
-    """The mastered piece (2 x samples) and a line saying what was done."""
-    audio, lean = balance(audio)
+           level_strength: float = 1.0, balance_db: float = 1.0) -> tuple[np.ndarray, str]:
+    """The mastered piece (2 x samples) and a line saying what was done; it is let lean at most balance_db."""
+    audio, lean = balance(audio, balance_db)
     notes = [f"leaned {lean:+.1f} dB"]
     if tone_strength > 0:
         audio, gains = tone(audio, tone_strength)

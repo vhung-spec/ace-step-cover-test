@@ -56,6 +56,12 @@ A piece is a short score, the shape an AI composer is asked to write:
   velocity); melody_lift: how much louder a higher note (0.7 a semitone);
   melody_floor: the softest the tune is struck (30);
 - piano_shelf: [Hz, dB], a high shelf on the piano for this piece alone (its style's tone kept);
+- answer (a section's): notes written as the melody is, played by the same piano in the tune's long notes or
+  rests, answer_soft (3) softer than the tune; the left hand stays under them as under the tune;
+- lh_clear: the left hand leaves out any tone a semitone (or a minor ninth) under a note of the tune or an
+  answer sounding in its chord;
+- balance_db: the mix may lean at most this far to one side (1 unless given);
+- chords also: 6, 69, maj9, maj7#11 (colours that keep a progression from sounding like the commonest ones);
 - pedal_steps: with vary, the pedal also taken again as the tune steps onto a
   note next to one the pedal still holds, so the two do not beat (a buzz);
 - texture, the piano's left hand: arp (broken chords in eighths, up and
@@ -125,7 +131,8 @@ KINDS = {"": (0, 4, 7), "m": (0, 3, 7), "5": (0, 7), "sus2": (0, 2, 7), "sus4": 
          "m7": (0, 3, 7, 10), "maj7": (0, 4, 7, 11), "m6": (0, 3, 7, 9), "add9": (0, 4, 7, 14),
          "madd9": (0, 3, 7, 14), "m9": (0, 3, 7, 10, 14), "dim": (0, 3, 6), "dim7": (0, 3, 6, 9),
          "m7b5": (0, 3, 6, 10), "aug": (0, 4, 8), "7b9": (0, 4, 7, 10, 13), "mmaj7": (0, 3, 7, 11),
-         "7sus4": (0, 5, 7, 10)}
+         "7sus4": (0, 5, 7, 10), "6": (0, 4, 7, 9), "69": (0, 4, 7, 9, 14), "maj9": (0, 4, 7, 11, 14),
+         "maj7#11": (0, 4, 7, 11, 18)}
 
 # The longest (s) an oboe note may be held: its samples are cut off while still sounding (the straight
 # ones after 8-10 s, the vibrato ones after 6-7 s), so a longer note breathes and is played again.
@@ -499,6 +506,12 @@ STYLES["thu-vien-ngu"] = STYLES["thu-vien-ngu"] | {
     "melody_velocity": [24, 36], "melody_floor": 22, "lh_soft": 10, "velocity_cap": 33, "ending_velocity": 22,
     "piano_tone": STYLES["thu-vien-ngu"]["piano_tone"] | {"eq": [list(q) for q in EQ_SOFTEST], "attack": 0.08,
                                                           "lowpass": 2000}}
+# Dark Academia, gentle and pleasant, sad but never frightening ("hãy sáng tạo cho tôi 5 bài nhạc dark academia, giai
+# điệu nhẹ nhàng, dễ chịu, buồn mà không đáng sợ", round 52): the sound the user approved for album 9 (thu-vien-ngu),
+# with what was learned from the user's other sessions: the piano answering its own tune in the long notes (call and
+# response, so a piece is never all alike; answers 2 softer than the tune), the left hand leaving out any tone a
+# semitone under a note of the tune or an answer (no rub under the pedal), the mix within 0.5 dB of the centre.
+STYLES["hoc-duong"] = STYLES["thu-vien-ngu"] | {"lh_clear": True, "answer_soft": 2, "balance_db": 0.5}
 
 # How loud each part sits against the piano (dB while it plays).
 ROLES = {"piano": 0.0, "bass": -9.0, "melody2": -6.0, "pad": -12.0, "low": -13.0, "drone": -15.0}
@@ -547,6 +560,7 @@ class Piece:
         self.bpm = score["bpm"]
         self.parts: dict[str, Part] = {}
         self.spans, self.tune, self.sections = [], [], []  # (tick, length, chord), (tick, notes, length)
+        self.answers = []  # (tick, notes, length): the piano's own answers in the tune's long notes
         tick = 0
         for number, section in enumerate(score["sections"]):
             start = tick
@@ -567,6 +581,8 @@ class Piece:
                     raise ValueError(f"section {number}: chords of `{bar}` last {(at - tick) / TICKS} beats")
                 tick += self.bar
             self.read_melody(section.get("melody", ""), start, section["bars"], number)
+            if section.get("answer", "").strip():
+                self.read_answer(section["answer"], start, section["bars"], number)
             self.sections.append((start, tick, section))
         self.end = tick
         human = score.get("human") or {}
@@ -681,6 +697,27 @@ class Piece:
     def section_at(self, tick: int) -> dict:
         return next(s for start, end, s in self.sections if start <= tick < end)
 
+    def read_answer(self, text: str, start: int, bars: int, number: int) -> None:
+        """A section's answer: notes written as the melody is, played by the same hand in the tune's long notes."""
+        tick = start
+        for index, bar in enumerate(text.split("|")):
+            bar_start = tick
+            for token in bar.split():
+                pitches, _, beats = token.partition(":")
+                length = round(float(beats or 1) * TICKS)
+                if pitches != "r":
+                    shift = self.score.get("melody_shift", 0)
+                    self.answers.append((tick, [note_number(p) + shift for p in pitches.split("+")], length))
+                tick += length
+            if tick - bar_start != self.bar:
+                raise ValueError(f"section {number}, bar {index + 1} of the answer: {(tick - bar_start) / TICKS} beats")
+        if tick != start + bars * self.bar:
+            raise ValueError(f"section {number}: the answer lasts {(tick - start) / self.bar} bars, not {bars}")
+
+    def heard_between(self, start: int, end: int) -> list:
+        """The tune's notes and the answers' sounding between two ticks."""
+        return [n for t, notes, length in self.tune + self.answers for n in notes if t < end and t + length > start]
+
     def tune_between(self, start: int, end: int) -> list:
         return [n for t, notes, length in self.tune for n in notes if t < end and t + length > start]
 
@@ -749,6 +786,13 @@ def play_melody_human(piece: Piece, piano: Part) -> None:
             piano.add(tick + late + 12 * k, note, velocity - 6 * k, length)
         if "octave" in section.get("layers", []):
             piano.add(tick + late + 6, max(notes) - 12, velocity - 12, length)
+    for tick, notes, length in piece.answers:  # answers: softer than the tune (answer_soft), no swell of their own
+        section = piece.section_at(tick)
+        velocity = max(piece.score.get("melody_floor", 30), soft + (loud - soft) * section.get("dyn", 0.4)
+                       - piece.score.get("answer_soft", 3) + piece.hrng.gauss(0, 2 * a))
+        late = piece.ms(piece.hrng.gauss(0, 7 * a))
+        for k, note in enumerate(sorted(notes, reverse=True)):
+            piano.add(tick + late + 12 * k, note, velocity - 6 * k, length)
 
 
 def flow_human(piece: Piece, piano: Part, tick: int, length: int, low: int, tones: list, ceiling: int,
@@ -763,11 +807,15 @@ def flow_human(piece: Piece, piano: Part, tick: int, length: int, low: int, tone
     a = piece.human
     begin, bars, in_phrase, _ = piece.phrase_at(tick)
     bar_number = (tick - begin) // piece.bar + (begin - next(x[0] for x in piece.sections if x[0] <= tick < x[1])) // piece.bar
-    tune = [(t, n, l) for t, n, l in piece.tune if tick <= t < tick + length]
+    tune = [(t, n, l) for t, n, l in piece.tune + piece.answers if tick <= t < tick + length]
     busy = len(tune) >= (4 if piece.beats % 2 == 0 else 3)
     still = all(l >= 2 * TICKS for _, _, l in tune)
     ending = in_phrase == bars - 1 and tick + length >= begin + bars * piece.bar
-    tones_up = [n for n in range(low + 5, low + 22) if n % 12 in tones and n < ceiling]
+    # lh_clear: no tone a semitone (or a minor ninth) under a note of the tune or an answer sounding in the chord, as
+    # the pedal would hold the two together (a rub)
+    clash = {n for n in range(low, low + 24) for m in piece.heard_between(tick, tick + length) if (m - n) % 12 == 1} \
+        if piece.score.get("lh_clear") else set()
+    tones_up = [n for n in range(low + 5, low + 22) if n % 12 in tones and n < ceiling and n not in clash]
     ladder = [low] + [n for k, n in enumerate(tones_up) if k == 0 or n - tones_up[k - 1] >= 3][:3]
     if piece.vary and ending and still and len(ladder) >= 3:
         for k, n in enumerate(ladder):
@@ -805,7 +853,8 @@ def pedal_human(piece: Piece, piano: Part) -> None:
         if length >= 4 * TICKS:
             middle = tick + length // 2
             _, tones, _ = chord(name)
-            if any(n % 12 not in tones for t, notes, l in piece.tune if middle <= t < tick + length for n in notes):
+            if any(n % 12 not in tones for t, notes, l in piece.tune + piece.answers if middle <= t < tick + length
+                   for n in notes):
                 piano.pedal += [(middle - round(piece.ms(20)), 0), (middle + round(piece.ms(80)), 100)]
     if piece.score.get("pedal_steps"):
         pedal_steps(piece, piano)
@@ -847,7 +896,7 @@ def left_hand(piece: Piece, piano: Part) -> None:
         velocity = 30 + 34 * dyn - piece.score.get("lh_soft", 0)
         hold = round(piece.score.get("hold", 99) * TICKS)  # the longest an accompanying note is held
         bass, tones, _ = chord(name)
-        tune = piece.tune_between(tick, tick + length)
+        tune = piece.heard_between(tick, tick + length)  # the tune and any answer: the hand stays under both
         ceiling = (min(tune) - 2) if tune else 72
         low = bass_note(name, piece.score.get("bass_low", 33))
         if texture == "arp":
@@ -1416,7 +1465,8 @@ def compose(score: dict, folder: Path) -> str:
                       "notes": len(part.notes)})
     room = score.get("room", {"rt60": 1.2})
     mix = {"hall": {"rt60": room["rt60"], "wet": room.get("wet", 1.0)}, "parts": sheet,
-           "master": {"tone": 0.0, "air": 0.0, "width": 0.0, "level": 0.0}}
+           "master": {"tone": 0.0, "air": 0.0, "width": 0.0, "level": 0.0}
+           | ({"balance": score["balance_db"]} if score.get("balance_db") is not None else {})}
     if score.get("noise_db") is not None:
         mix["noise"] = {"db": score["noise_db"]}
     if score.get("loudness") is not None:  # LUFS, -16 unless asked

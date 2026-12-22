@@ -772,3 +772,44 @@ Bài nhịp bốn của album 9 đều cần hạ dải cao (trung bình 2,2 dB)
 hạ sẵn 2,5 dB từ 1 kHz (`piano_shelf`); sẽ đo lại sau khi thu. Đã soát: không nốt nào dưới C3, MIDI gõ như album 9 (giai
 điệu trung vị 26-27, cao nhất 33), không hai nốt cách nửa cung ngân cùng lúc quá nửa phách (một chỗ đã sửa trong
 `valse-radio-cu`: Mib5 trên Ebmaj7 chạm Rê4 của tay trái, đổi thành Rê5).
+
+## Học từ các phiên khác (vòng 51)
+
+Người dùng: "hãy học hỏi các kĩ năng của các phiên khác", rồi "học hỏi kĩ năng của phiên bolero". Đã đọc (chỉ đọc, không chép
+mã của kho riêng): phiên "Dark music – kiểu khác" (nhánh `dark-khac`), phiên gốc và phiên bossa nova, các phiên bolero (phối
+khí thông minh, Kontakt, phối lại bài Suno, bộ master bolero, nghiên cứu thị trường), các phiên jazz, tiếng mưa, tiếng lửa.
+Những điều dùng từ nay:
+
+- Hợp âm tránh vòng quá phổ biến (i-VI-iv-V, i-VI-III-VII, i-VII-VI-V, I-V-vi-IV ...): ba bài của phiên `dark-khac` bị
+  YouTube Content ID khớp nhầm, đều trên vòng i-VI-iv-V. Mỗi bài mới được dò trước khi đẩy lên (công cụ dò trong máy làm
+  việc); thêm hợp âm `6`, `69`, `maj9`, `maj7#11` cho màu.
+- Dạo đầu bằng chính giai điệu của bài (người dùng ở phiên bolero: "giai điệu mới không hay bằng giai điệu cũ"), đoạn nối
+  nhắc lại dạo đầu; không dừng hẫng ("dừng ở chỗ 8 giây nghe rất khựng").
+- Câu đáp: chính cây piano đáp lại ở chỗ giai điệu ngân dài (khoá `answer` của đoạn, nhỏ hơn giai điệu), mỗi lần nhắc lại đổi
+  một chút, để cả bài không đều quá ("các nhạc cụ khác sẽ đáp lại ... để nghe cả bài không bị đều quá").
+- Tay trái bỏ nốt cách nửa cung dưới giai điệu hay câu đáp (`lh_clear`), để pedal không giữ hai nốt cọ nhau.
+- Cân hai tai chặt hơn (`balance_db` 0,5 dB; chuẩn của phiên gốc: không lệch quá 1 dB): bản mẫu album 10 "Bài hát gửi người
+  phương xa" lệch 1,1 dB.
+- Cách hỏi người dùng: mỗi lần một câu hỏi; so sánh hai bản cùng một đoạn, to bằng nhau; chưa ai nghe thì không nói là hay;
+  trang nghe có nút Thích / Tạm được / Không thích khi có nhiều bài để chọn.
+
+Các bài cũ không đổi: đã soạn lại cả 157 bài với mã mới, MIDI và mix.json giống hệt.
+
+## Dark Academia, năm bài nhẹ nhàng, dễ chịu, buồn mà không đáng sợ: kiểu `hoc-duong` (vòng 52)
+
+Người dùng: "hãy sáng tạo cho tôi 5 bài nhạc dark academia, giai điệu nhẹ nhàng, dễ chịu, buồn mà không đáng sợ". Âm thanh:
+album 9 người dùng đã duyệt (`thu-vien-ngu`), cộng câu đáp, `lh_clear` và cân hai tai 0,5 dB (`hoc-duong`). Giai điệu viết
+như các bài nhạc cổ điển thời lãng mạn (dạ khúc, valse, khúc dạo): mô-típ rõ, câu hỏi câu đáp, một đỉnh mỗi đoạn; hợp âm có
+màu (add9, m9, maj7, nốt treo) và đi theo vòng quãng năm, bass đi xuống; không hợp âm giảm, không nốt trầm sâu, nên buồn mà
+không đáng sợ; hai bài kết bằng hợp âm trưởng.
+
+| Bài | Giọng, nhịp | Ý chính |
+|---|---|---|
+| `ban-hoc-duoi-nen` (Candlelight Study / Bàn học dưới ánh nến) | Mi thứ, 56 bpm | Dạ khúc: giữ B rồi xoay quanh như ngọn nến (B, C-B-A-B), bass đi xuống E-D-C-B; đoạn giữa Son trưởng theo vòng quãng năm; kết Mi trưởng |
+| `valse-thu-kho` (The Archivist's Waltz / Khúc valse thư khố) | La thứ, nhịp ba, 54 bpm | Mỗi ô một nốt dài rồi bước xuống (C-B, B-A), leo A-B-C lên F; đoạn giữa Đô trưởng, bass đi xuống |
+| `mua-thu-san-truong` (Autumn in the Old Courtyard / Mùa thu sân trường cũ) | Si thứ, 56 bpm | Lá rơi: ba nốt nhanh và một nốt dài, mỗi ô thấp hơn một bậc; gió nâng lên D-E-F#, G |
+| `le-sach-cu` (Margins of an Old Book / Ghi chú bên lề sách cũ) | Fa trưởng, nhịp ba, 50 bpm | Vào sau phách đầu, một bước chấm dôi rồi một nốt dài cả ô; lần sau có bè trong đi chậm dưới nốt dài |
+| `ngoi-but-nua-dem` (The Fountain Pen at Midnight / Ngòi bút lúc nửa đêm) | Son thứ, 56 bpm | Viết thư: câu ngắn có dấu phẩy (D, Bb-C, D dài); đoạn giữa Si giáng chạy móc đơn; kết Son trưởng |
+
+Đã soát: không vòng hợp âm phổ biến nào (công cụ dò), không hai nốt cách nửa cung ngân cùng lúc quá nửa phách (ba chỗ đã sửa
+trong `valse-thu-kho`: nốt A trên bass G# và C trên bass B, hợp âm đổi ở phách ba), tay trái từ C3, mỗi bài 4:30-4:50.

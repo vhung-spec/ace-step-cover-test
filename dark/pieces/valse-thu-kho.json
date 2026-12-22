@@ -1,0 +1,80 @@
+{
+  "title": "Khúc valse thư khố",
+  "about": "Round 52 (\"hãy sáng tạo cho tôi 5 bài nhạc dark academia, giai điệu nhẹ nhàng, dễ chịu, buồn mà không đáng sợ\"): The Archivist's Waltz, A minor, 3/4 at 54 bpm, a gentle waltz. Each bar leans on a long note and steps down (C-B, B-A), climbs A-B-C and lifts a fourth to a long F over D minor; then the same falling steps a tone lower (E-D, D-C) and a climb to B over E7, the question; the answer climbs to F over D minor nine and comes home through B half-diminished and E7 to A. The middle, in C, rises up an F major seven chord to a high G and comes down a bar at a time over a bass walking down (F, E, D, C, B) to E7. The intro is the tune's answer phrase; it comes back after the middle. The second time through, the piano answers its long notes (A-G-F under the F, E-D-C under the last A). On hoc-duong (the album 9 sound), its highs eased a little (a shelf from 1 kHz, -1.5 dB). An original tune.",
+  "style": "hoc-duong",
+  "piano_shelf": [
+    1000,
+    -1.5
+  ],
+  "bpm": 54,
+  "beats": 3,
+  "sections": [
+    {
+      "bars": 8,
+      "chords": "Am | E7/G#:2 Am:1 | Am | Dm9 | Bm7b5 | E7sus4:2 E7:1 | Am | Am",
+      "melody": "C5:2 B4:1 | B4:2 A4:1 | A4:1.5 B4:0.5 C5:1 | F5:2 E5:1 | D5:1.5 E5:0.5 F5:1 | E5:2 D5:1 | C5:1.5 B4:0.5 A4:1 | A4:3",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": []
+    },
+    {
+      "bars": 16,
+      "chords": "Am | E7/G#:2 Am:1 | Am | Dm | C/E | G/B:2 C:1 | Am | E7 | Am | E7/G#:2 Am:1 | Am | Dm9 | Bm7b5 | E7sus4:2 E7:1 | Am | Am",
+      "melody": "C5:2 B4:1 | B4:2 A4:1 | A4:1.5 B4:0.5 C5:1 | F5:3 | E5:2 D5:1 | D5:2 C5:1 | C5:1.5 D5:0.5 E5:1 | B4:3 | C5:2 B4:1 | B4:2 A4:1 | A4:1.5 B4:0.5 C5:1 | F5:2 E5:1 | D5:1.5 E5:0.5 F5:1 | E5:2 D5:1 | C5:1.5 B4:0.5 A4:1 | A4:3",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Fmaj7 | Em7 | Dm7 | Cmaj7 | Bm7b5 | E7 | Am | E7",
+      "melody": "A4:1 C5:1 E5:1 | G5:2 E5:1 | F5:2 D5:1 | E5:1.5 D5:0.5 B4:1 | D5:2 A4:1 | B4:1.5 C5:0.5 D5:1 | C5:1.5 B4:0.5 A4:1 | B4:2 G#4:1",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 16,
+      "chords": "Am | E7/G#:2 Am:1 | Am | Dm | C/E | G/B:2 C:1 | Am | E7 | Am | E7/G#:2 Am:1 | Am | Dm9 | Bm7b5 | E7sus4:2 E7:1 | Am | Am",
+      "melody": "C5:2 B4:1 | B4:1 C5:0.5 B4:0.5 A4:1 | A4:1.5 B4:0.5 C5:1 | F5:3 | E5:2 D5:1 | D5:2 C5:1 | C5:1.5 D5:0.5 E5:1 | B4:3 | C5:2 B4:1 | B4:1 C5:0.5 B4:0.5 A4:1 | A4:1.5 B4:0.5 C5:1 | F5:2 E5:1 | D5:1.5 E5:0.5 F5:1 | E5:2 D5:1 | C5:1.5 B4:0.5 A4:1 | A4:3",
+      "answer": "r:3 | r:3 | r:3 | r:1 A4:0.5 G4:0.5 F4:1 | r:3 | r:3 | r:3 | r:1 D4:0.5 E4:0.5 G#4:1 | r:3 | r:3 | r:3 | r:1 A4:1 G4:1 | r:3 | r:3 | r:3 | r:1 E4:0.5 D4:0.5 C4:1",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Fmaj7 | Em7 | Dm7 | Cmaj7 | Bm7b5 | E7 | Am | E7",
+      "melody": "A4:1 C5:1 E5:1 | B4+G5:2 E5:1 | A4+F5:2 D5:1 | E5:1.5 D5:0.5 B4:1 | F4+D5:2 A4:1 | B4:1.5 C5:0.5 D5:1 | C5:1.5 B4:0.5 A4:1 | B4:2 G#4:1",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Am | E7/G#:2 Am:1 | Am | Dm9 | Bm7b5 | E7sus4:2 E7:1 | Am | Am",
+      "melody": "C5:2 B4:1 | B4:2 A4:1 | A4:1.5 B4:0.5 C5:1 | F5:2 E5:1 | D5:1.5 E5:0.5 F5:1 | E5:2 D5:1 | C5:1.5 B4:0.5 A4:1 | A4:3",
+      "answer": "r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:1 E4:0.5 D4:0.5 C4:1",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Am | E7/G#:2 Am:1 | Am | Dm9 | Bm7b5 | E7sus4:2 E7:1 | Am | Am",
+      "melody": "C5:2 B4:1 | B4:2 A4:1 | A4:1.5 B4:0.5 C5:1 | F5:2 E5:1 | D5:2 F5:1 | E5:2 D5:1 | C5:2 B4:1 | A4:3",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Fmaj7 | Em7 | Dm7 | E7sus4:2 E7:1 | Am | Dm9 | E7 | Amadd9",
+      "melody": "A4:1 C5:1 E5:1 | G5:2 E5:1 | F5:2 D5:1 | E5:2 D5:1 | C5:2 B4:1 | A4:2 C5:1 | B4:2 G#4:1 | A4:3",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": [],
+      "rit": true
+    }
+  ]
+}
