@@ -512,6 +512,11 @@ STYLES["thu-vien-ngu"] = STYLES["thu-vien-ngu"] | {
 # response, so a piece is never all alike; answers 2 softer than the tune), the left hand leaving out any tone a
 # semitone under a note of the tune or an answer (no rub under the pedal), the mix within 0.5 dB of the centre.
 STYLES["hoc-duong"] = STYLES["thu-vien-ngu"] | {"lh_clear": True, "answer_soft": 2, "balance_db": 0.5}
+# Nearer ("tôi thích bản gần hơn, hãy sửa lại các bản khác", round 54, after Autumn in the Old Courtyard was tried so in
+# round 53): the piano sends 0.18 into the hall (0.25, about 3 dB less reverb) and its echo is softer (0.07, not 0.11);
+# notes, touch, tone and room as before.
+STYLES["hoc-duong"] = STYLES["hoc-duong"] | {"piano_reverb": 0.18,
+                                            "piano_echo": {"beats": 1.0, "feedback": 0.3, "mix": 0.07, "lowpass": 1800}}
 
 # How loud each part sits against the piano (dB while it plays).
 ROLES = {"piano": 0.0, "bass": -9.0, "melody2": -6.0, "pad": -12.0, "low": -13.0, "drone": -15.0}

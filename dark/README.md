@@ -817,3 +817,8 @@ trong `valse-thu-kho`: nốt A trên bass G# và C trên bass B, hợp âm đổ
 Người dùng, sau khi nghe năm bài (vòng 53): "bài 3 bạn thử cho âm thanh gần tai hơn 1 chút". `mua-thu-san-truong` gửi vào
 phòng vang 0,18 thay vì 0,25 (vang ít hơn khoảng 3 dB) và tiếng vọng nhẹ hơn (0,07 thay vì 0,11), như cách các vòng 29 và 32
 đã đưa piano lại gần; nốt, độ mạnh, màu tiếng và phòng giữ nguyên (đã so MIDI và mix.json: chỉ hai số này đổi).
+
+Người dùng, sau bản thử: "tôi thích bản gan hon, hãy sửa lại các bản khác" (vòng 54). Cách đưa lại gần của vòng 53 thành của
+chính kiểu `hoc-duong` (gửi vào phòng vang 0,18, tiếng vọng 0,07), cho cả năm bài; `mua-thu-san-truong` bỏ khoá riêng (soạn ra
+y hệt bản vòng 53). Bốn bài kia chỉ đổi hai số ấy (đã so MIDI và mix.json); 157 bài cũ không đổi. Trên trang nghe, người dùng
+đã chấm (với bản xa hơn) "Bàn học dưới ánh nến" tạm được, "Khúc valse thư khố" thích.
