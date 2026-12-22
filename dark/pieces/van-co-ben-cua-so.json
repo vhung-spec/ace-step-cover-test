@@ -1,0 +1,89 @@
+{
+  "title": "Ván cờ bên cửa sổ",
+  "about": "Round 55 (\"hãy sản xuất thêm 5 bài tiếp, gia điệu nhẹ nhàng du dương, buồn nhẹ mà không kinh dị, nặng nề\"): Chess by the Window, A minor, 4/4 at 58 bpm, two players taking their time. The tune walks down a chain of fifths (A minor, D minor on A, G, C major seven, F major seven, B half-diminished, E7), each two bars a dotted turn rising to a note (C-B-C, up to E) and a long note falling by step (F-E-D), each pair a tone lower than the last; it rests on A. The middle, in C major, climbs C-E and F and leans on A-flat over F minor six (the borrowed chord, bittersweet, not dark), then home through G7 and E7. The intro is the tune's second half and comes back after the middle; the piano answers in the tenor (the dotted turn C-B-C under the last A). It ends on A major. On hoc-duong (the album 9 sound, nearer since round 54), its highs eased a little (a shelf from 1 kHz, -3.0 dB). An original tune.",
+  "style": "hoc-duong",
+  "piano_shelf": [
+    1000,
+    -3.0
+  ],
+  "bpm": 58,
+  "beats": 4,
+  "sections": [
+    {
+      "bars": 4,
+      "chords": "Fmaj7 | Bm7b5 | E7sus4:2 E7:2 | Am",
+      "melody": "A4:1.5 G4:0.5 A4:1 C5:1 | D5:2 C5:1 B4:1 | A4:1 B4:1 G#4:2 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Amadd9 | Dm9/A | G | Cmaj7 | Fmaj7 | Bm7b5 | E7sus4:2 E7:2 | Am",
+      "melody": "C5:1.5 B4:0.5 C5:1 E5:1 | F5:2 E5:1 D5:1 | B4:1.5 A4:0.5 B4:1 D5:1 | E5:2 D5:1 C5:1 | A4:1.5 G4:0.5 A4:1 C5:1 | D5:2 C5:1 B4:1 | A4:1 B4:1 G#4:2 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Amadd9 | Dm9/A | G | Cmaj7 | Fmaj7 | Bm7b5 | E7sus4:2 E7:2 | Am",
+      "melody": "C5:1.5 B4:0.5 C5:1 E5:1 | F5:2 E5:1 D5:1 | B4:1.5 A4:0.5 B4:1 D5:1 | E5:2 D5:1 C5:1 | A4:1.5 G4:0.5 A4:1 C5:1 | D5:2 C5:1 B4:1 | A4:1 B4:1 G#4:2 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:1 C4:1.5 B3:0.5 C4:1"
+    },
+    {
+      "bars": 8,
+      "chords": "Cmaj7 | Am7 | Fmaj7 | Fm6 | Cmaj7/E | Dm7 | G7sus4:2 G7:2 | E7sus4:2 E7:2",
+      "melody": "G4:1 C5:1 E5:1.5 D5:0.5 | C5:2 B4:1 A4:1 | A4:1 C5:1 F5:1.5 E5:0.5 | D5:2 C5:1 Ab4:1 | G4:1 C5:1 E5:2 | F5:1.5 E5:0.5 D5:1 C5:1 | C5:2 B4:2 | A4:1 B4:1 G#4:2",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Amadd9 | Dm9/A | G | Cmaj7 | Fmaj7 | Bm7b5 | E7sus4:2 E7:2 | Am",
+      "melody": "C5:1.5 B4:0.5 C5:1 E5:1 | A4+F5:2 E5:1 D5:1 | B4:1.5 A4:0.5 B4:1 D5:1 | G4+E5:2 D5:1 C5:1 | A4:1.5 G4:0.5 A4:1 C5:1 | F4+D5:2 C5:1 B4:1 | A4:1 B4:1 G#4:2 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.27,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Cmaj7 | Am7 | Fmaj7 | Fm6 | Cmaj7/E | Dm7 | G7sus4:2 G7:2 | E7sus4:2 E7:2",
+      "melody": "G4:1 C5:1 G4+E5:1.5 D5:0.5 | C5:2 B4:1 A4:1 | A4:1 C5:1 A4+F5:1.5 E5:0.5 | F4+D5:2 C5:1 Ab4:1 | G4:1 C5:1 G4+E5:2 | A4+F5:1.5 E5:0.5 D5:1 C5:1 | C5:2 B4:2 | A4:1 B4:1 G#4:2",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:2 B3:0.5 D4:0.5 E4:1"
+    },
+    {
+      "bars": 4,
+      "chords": "Fmaj7 | Bm7b5 | E7sus4:2 E7:2 | Am",
+      "melody": "A4:1.5 G4:0.5 A4:1 C5:1 | D5:2 C5:1 B4:1 | A4:1 B4:1 G#4:2 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:1 C4:1.5 B3:0.5 C4:1"
+    },
+    {
+      "bars": 8,
+      "chords": "Amadd9 | Dm9/A | G | Cmaj7 | Fmaj7 | Bm7b5 | E7sus4:2 E7:2 | Am",
+      "melody": "C5:1.5 B4:0.5 C5:1 E5:1 | F5:2 E5:1 D5:1 | B4:1.5 A4:0.5 B4:1 D5:1 | E5:2 D5:1 C5:1 | A4:1.5 G4:0.5 A4:1 C5:1 | D5:2 C5:1 B4:1 | A4:1 B4:1 G#4:2 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 6,
+      "chords": "Amadd9 | Dm9/A | Fmaj7 | E7sus4:2 E7:2 | Fmaj7 | A",
+      "melody": "C5:1.5 B4:0.5 C5:1 E5:1 | F5:2 E5:1 D5:1 | A4:1.5 G4:0.5 A4:1 C5:1 | A4:1 B4:1 G#4:2 | A4:2 G4:1 B4:1 | C#5:4",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": [],
+      "rit": true
+    }
+  ]
+}

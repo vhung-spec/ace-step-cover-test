@@ -822,3 +822,24 @@ Người dùng, sau bản thử: "tôi thích bản gan hon, hãy sửa lại c�
 chính kiểu `hoc-duong` (gửi vào phòng vang 0,18, tiếng vọng 0,07), cho cả năm bài; `mua-thu-san-truong` bỏ khoá riêng (soạn ra
 y hệt bản vòng 53). Bốn bài kia chỉ đổi hai số ấy (đã so MIDI và mix.json); 157 bài cũ không đổi. Trên trang nghe, người dùng
 đã chấm (với bản xa hơn) "Bàn học dưới ánh nến" tạm được, "Khúc valse thư khố" thích.
+
+## Dark Academia, năm bài tiếp: giai điệu du dương, buồn nhẹ, không nặng nề (vòng 55)
+
+Người dùng: "hãy sản xuất thêm 5 bài tiếp, gia điệu nhẹ nhàng du dương, buồn nhẹ mà không kinh dị, nặng nề". Trên trang nghe
+của năm bài trước, người dùng chấm "Khúc valse thư khố" thích và "Bàn học dưới ánh nến" tạm được: lần này giai điệu viết liền
+hơn, ít nốt trang trí, có thêm hai điệu valse (nhịp ba) như bài được thích; âm thanh `hoc-duong` gần tai như vòng 54. Hợp âm
+có nhiều màu trưởng (hợp âm mượn Fm6, Abm6 cho tiếng thở dài ngọt, không u tối), không hợp âm giảm, không nốt trầm sâu; bài
+nhịp bốn hạ dải cao 3 dB từ 1 kHz, bài nhịp ba 2 dB (bản gần tai trong hơn bản cũ một chút). Các bài viết từ câu nhạc bằng
+một tập lệnh trong máy làm việc (`gen_da2.py`), rồi dò như năm bài trước.
+
+| Bài | Giọng, nhịp | Ý chính |
+|---|---|---|
+| `van-co-ben-cua-so` (Chess by the Window / Ván cờ bên cửa sổ) | La thứ, 58 bpm | Chuỗi quãng năm đi xuống, mỗi hai ô một vòng chấm dôi đi lên rồi một nốt dài rơi từng bậc, mỗi cặp thấp hơn một cung; đoạn giữa Đô trưởng có Fm6; kết La trưởng |
+| `valse-chieu-mua` (A Waltz for a Rainy Afternoon / Valse chiều mưa) | Rê thứ, nhịp ba, 56 bpm | Như valse được thích: mỗi ô một nốt dài rồi một bước, bass đi xuống D-C-Bb-A; đoạn giữa đi xuống theo quãng năm |
+| `trang-sach-lat-gio` (Pages in the Wind / Trang sách lật trong gió) | Son trưởng, nhịp ba, 56 bpm | Giai điệu chảy bằng móc đơn như trang sách lật, mỗi gợn thấp hơn một bậc; đoạn giữa Mi thứ buồn nhẹ |
+| `tieng-dan-phong-ben` (Music from the Next Room / Tiếng đàn phòng bên) | Fa thăng thứ, 54 bpm | Câu hát leo từng bậc tới nốt dài, nốt treo trên C#7; đoạn giữa La trưởng leo Bm9, C#m7, Dmaj7 |
+| `la-thu-niem-sap` (A Letter Sealed with Wax / Lá thư niêm sáp) | Mi giáng trưởng, 54 bpm | Như thánh ca chảy: leo hợp âm Eb lên G cao; thở dài qua Abm6 (Eb-Cb-Bb); đoạn giữa Đô thứ, bass đi xuống C-Bb-Ab-G |
+
+Đã soát: không vòng hợp âm phổ biến nào (ba chỗ đã đổi ở chỗ nối các đoạn: valse dùng Gm/Bb thay Bbmaj7, giữ bass đi xuống;
+"Trang sách" Am9-D7 thay Cmaj7-D7 trước đoạn Mi thứ; "Tiếng đàn phòng bên" đoạn giữa bắt đầu Bm9; "Lá thư" Fm7/Ab thay
+Abmaj7, giữ bass), không hai nốt cách nửa cung ngân cùng lúc, tay trái từ C3, mỗi bài 4:30-4:50.

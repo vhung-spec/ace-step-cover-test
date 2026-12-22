@@ -1,0 +1,81 @@
+{
+  "title": "Valse chiều mưa",
+  "about": "Round 55 (\"hãy sản xuất thêm 5 bài tiếp, gia điệu nhẹ nhàng du dương, buồn nhẹ mà không kinh dị, nặng nề\"): A Waltz for a Rainy Afternoon, D minor, 3/4 at 56 bpm, written the way of the waltz the user liked (The Archivist's Waltz): a long note on each first beat and a step (A then D, F then E), a bass walking down D-C-Bb-A to a suspension (D falling to C#); then up to a high G over G minor seven and down to C over F major seven; the answer climbs the D minor chord and comes home through E half-diminished and A7. The middle falls in a chain of fifths (G minor nine, C7, F major seven, B-flat major seven), three steps up and a long note each time, a tone lower each pair (G, E; F, D; E, C#). The intro is the tune's answer; the second time through, the piano answers the long notes from inside (G-Bb under the E, F-A under the D). On hoc-duong (the album 9 sound, nearer since round 54), its highs eased a little (a shelf from 1 kHz, -2.0 dB). An original tune.",
+  "style": "hoc-duong",
+  "piano_shelf": [
+    1000,
+    -2.0
+  ],
+  "bpm": 56,
+  "beats": 3,
+  "sections": [
+    {
+      "bars": 8,
+      "chords": "Dm | Dm/C | Gm/Bb | Em7b5:2 A7:1 | Dm | F/A | Gm9:2 A7:1 | Dm",
+      "melody": "A4:2 D5:1 | F5:2 E5:1 | D5:1.5 C5:0.5 Bb4:1 | D5:2 C#5:1 | A4:1 D5:1 F5:1 | F5:1.5 E5:0.5 D5:1 | D5:1 Bb4:1 C#5:1 | D5:3",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": []
+    },
+    {
+      "bars": 16,
+      "chords": "Dm | Dm/C | Gm/Bb | Asus4:2 A:1 | Dm | Gm7 | C7 | Fmaj7 | Dm | Dm/C | Gm/Bb | Em7b5:2 A7:1 | Dm | F/A | Gm9:2 A7:1 | Dm",
+      "melody": "A4:2 D5:1 | F5:2 E5:1 | D5:1.5 C5:0.5 Bb4:1 | D5:2 C#5:1 | A4:2 D5:1 | G5:2 F5:1 | E5:1.5 D5:0.5 C5:1 | C5:2 A4:1 | A4:2 D5:1 | F5:2 E5:1 | D5:1.5 C5:0.5 Bb4:1 | D5:2 C#5:1 | A4:1 D5:1 F5:1 | F5:1.5 E5:0.5 D5:1 | D5:1 Bb4:1 C#5:1 | D5:3",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Gm9 | C7 | Fmaj7 | Bbmaj7 | Em7b5 | A7 | Dm | A7sus4:2 A7:1",
+      "melody": "Bb4:1 D5:1 G5:1 | E5:3 | A4:1 C5:1 F5:1 | D5:3 | G4:1 Bb4:1 E5:1 | C#5:3 | D5:1.5 E5:0.5 F5:1 | E5:2 C#5:1",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 16,
+      "chords": "Dm | Dm/C | Gm/Bb | Asus4:2 A:1 | Dm | Gm7 | C7 | Fmaj7 | Dm | Dm/C | Gm/Bb | Em7b5:2 A7:1 | Dm | F/A | Gm9:2 A7:1 | Dm",
+      "melody": "A4:2 D5:1 | F5:2 E5:1 | D5:1.5 C5:0.5 Bb4:1 | D5:2 C#5:1 | A4:2 D5:1 | G5:2 F5:1 | E5:1.5 D5:0.5 C5:1 | C5:2 A4:1 | A4:2 D5:1 | F5:2 E5:1 | D5:1.5 C5:0.5 Bb4:1 | D5:2 C#5:1 | A4:1 D5:1 F5:1 | F5:1.5 E5:0.5 D5:1 | D5:1 Bb4:1 C#5:1 | D5:3",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": [],
+      "answer": "r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:1 F4:1 E4:1 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:1 A4:0.5 G4:0.5 F4:1"
+    },
+    {
+      "bars": 8,
+      "chords": "Gm9 | C7 | Fmaj7 | Bbmaj7 | Em7b5 | A7 | Dm | A7sus4:2 A7:1",
+      "melody": "Bb4:1 D5:1 G5:1 | E5:3 | A4:1 C5:1 F5:1 | D5:3 | G4:1 Bb4:1 E5:1 | C#5:3 | D5:1.5 E5:0.5 F5:1 | E5:2 C#5:1",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": [],
+      "answer": "r:3 | r:1 G4:1 Bb4:1 | r:3 | r:1 F4:1 A4:1 | r:3 | r:1 E4:1 G4:1 | r:3 | r:3"
+    },
+    {
+      "bars": 8,
+      "chords": "Dm | Dm/C | Gm/Bb | Em7b5:2 A7:1 | Dm | F/A | Gm9:2 A7:1 | Dm",
+      "melody": "A4:2 D5:1 | F5:2 E5:1 | D5:1.5 C5:0.5 Bb4:1 | D5:2 C#5:1 | A4:1 D5:1 F5:1 | F5:1.5 E5:0.5 D5:1 | D5:1 Bb4:1 C#5:1 | D5:3",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": [],
+      "answer": "r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:1 A4:0.5 G4:0.5 F4:1"
+    },
+    {
+      "bars": 8,
+      "chords": "Dm | Dm/C | Gm/Bb | Em7b5:2 A7:1 | Dm | F/A | Gm9:2 A7:1 | Dm",
+      "melody": "A4:2 D5:1 | F5:2 E5:1 | D5:2 Bb4:1 | D5:2 C#5:1 | A4:2 F5:1 | E5:2 D5:1 | D5:2 C#5:1 | D5:3",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Dm | Dm/C | Gm/Bb | Asus4:2 A:1 | Gm9 | Em7b5:2 A7:1 | Bbmaj7 | Dmadd9",
+      "melody": "A4:2 D5:1 | F5:2 E5:1 | D5:1.5 C5:0.5 Bb4:1 | D5:2 C#5:1 | Bb4:1 D5:1 G5:1 | E5:2 C#5:1 | D5:2 C5:1 | D5:3",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": [],
+      "rit": true
+    }
+  ]
+}
