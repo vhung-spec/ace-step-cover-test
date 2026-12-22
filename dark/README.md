@@ -813,3 +813,7 @@ không đáng sợ; hai bài kết bằng hợp âm trưởng.
 
 Đã soát: không vòng hợp âm phổ biến nào (công cụ dò), không hai nốt cách nửa cung ngân cùng lúc quá nửa phách (ba chỗ đã sửa
 trong `valse-thu-kho`: nốt A trên bass G# và C trên bass B, hợp âm đổi ở phách ba), tay trái từ C3, mỗi bài 4:30-4:50.
+
+Người dùng, sau khi nghe năm bài (vòng 53): "bài 3 bạn thử cho âm thanh gần tai hơn 1 chút". `mua-thu-san-truong` gửi vào
+phòng vang 0,18 thay vì 0,25 (vang ít hơn khoảng 3 dB) và tiếng vọng nhẹ hơn (0,07 thay vì 0,11), như cách các vòng 29 và 32
+đã đưa piano lại gần; nốt, độ mạnh, màu tiếng và phòng giữ nguyên (đã so MIDI và mix.json: chỉ hai số này đổi).
