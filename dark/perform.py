@@ -23,7 +23,8 @@ runs that start slowly, rush and settle, breaths, holds, a pedal changed just af
 - bpm, or tempo ("0:72 6:78 9:66", at bars); rubato: how freely (1 as measured on good players); rit: [beats, by]
   the last beats slowing until each lasts that many times as long;
 - weight: {"T": 6}, a voice touched so much harder in this section (velocity), where the chords carry it;
-- pedal: the voices at whose notes the pedal is changed (the bass unless given); roll_ms: how slowly ~ rolls.
+- pedal: the voices at whose notes the pedal is changed (the bass unless given); pedal_at: ["15.2"], bar.beat, places
+  it is changed as well; roll_ms: how slowly ~ rolls.
 
 Everything ends up in one MIDI file whose ticks are milliseconds, so what is written here is what is played.
 """
