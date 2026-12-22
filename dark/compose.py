@@ -13,6 +13,8 @@ A piece is a short score, the shape an AI composer is asked to write:
                    "melody": "r:1 A4:1 D5:1.5 E5:0.5 | F5:3 ...",
                    "texture": "arp", "dyn": 0.4, "layers": ["drone", "cello"]}]}
 
+- perform: a piece written out note by note for two hands instead, each section its own textures, and played as a
+  pianist plays (perform.py says how it is written); none of what follows but the piano's sound applies to it;
 - chords: bar by bar, split by |; a bar may hold several chords, each its
   share of the bar, or as many beats as `Dm:3 C:1` says. A chord is a root
   (C, F#, Bb), a kind (m, 5, sus2, sus4, 7, m7, maj7, m6, add9, madd9, m9,
@@ -118,7 +120,8 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+import perform  # noqa: E402
 from arrange import TONES, write_part  # noqa: E402  (the repository root's arranger)
 
 TICKS = 480
@@ -517,6 +520,20 @@ STYLES["hoc-duong"] = STYLES["thu-vien-ngu"] | {"lh_clear": True, "answer_soft":
 # notes, touch, tone and room as before.
 STYLES["hoc-duong"] = STYLES["hoc-duong"] | {"piano_reverb": 0.18,
                                             "piano_echo": {"beats": 1.0, "feedback": 0.3, "mix": 0.07, "lowpass": 1800}}
+
+# An artist's touch (round 57; the user's reference, a slow jazz waltz on a grand, only its sound and playing measured:
+# "u buồn nhưng dễ chịu, bí ẩn nhưng không kinh dị, ... có cảm xúc biểu diễn như nghệ sĩ piano thật, không lặp đi lặp
+# lại một công thức sáng tác"): pieces written out note by note for two hands and played by perform.py, touched from
+# pp to f, so the grand's own layers colour it.
+# Its tone brought to the reference's average spectrum (against it, as recorded, the Salamander had 1.5 dB less at 150-400
+# Hz, 3 more at 1-4 kHz and 11 less above): warmer under 400 Hz, eased from 1 kHz, a little air back above 5; the strike
+# softened by 15 ms.
+EQ_ARTIST = [(80, -0.5), (120, 0), (200, 1.4), (350, 1.6), (500, 0), (700, -0.3), (1000, -2), (1500, -3.8), (2500, -4),
+             (4000, 0), (6000, 5), (9000, 5), (12000, 0)]
+STYLES["nghe-si"] = {
+    "piano": "salamander", "loudness": -16, "balance_db": 0.0, "room": {"rt60": 4.8, "wet": 1.0}, "piano_reverb": 0.2,
+    "piano_tone": {"release_db": -60, "pedal_noise": False, "width": 0.85, "attack": 0.015,
+                   "eq": [list(q) for q in EQ_ARTIST]}}
 
 # How loud each part sits against the piano (dB while it plays).
 ROLES = {"piano": 0.0, "bass": -9.0, "melody2": -6.0, "pad": -12.0, "low": -13.0, "drone": -15.0}
@@ -1439,6 +1456,8 @@ def ending(piece: Piece, piano: Part) -> None:
 
 def compose(score: dict, folder: Path) -> str:
     score = STYLES.get(score.get("style"), {}) | score  # the piece's own settings win
+    if score.get("perform") is not None:  # written out note by note for two hands: perform.py plays it
+        return compose_performed(score, folder)
     piece = Piece(score)
     piano = piece.part("piano", score.get("piano", "upright"), "piano", 0.0, reverb=score.get("piano_reverb", 0.35))
     piano.cap = score.get("velocity_cap", 127)
@@ -1459,10 +1478,32 @@ def compose(score: dict, folder: Path) -> str:
         double.tone.update(score.get("piano_layer_tone", {}))
         if "echo" in piano.tone:
             double.tone["echo"] = piano.tone["echo"]
+    write_piece(score, piece.parts, piece.tempos, piece.beats, folder)
+    return (f"{folder.name}: {piece.bpm} bpm, {piece.end // piece.bar} bars, "
+            f"{piece.seconds(0, piece.end + piece.bar):.0f} s, parts {', '.join(piece.parts)}")
+
+
+def compose_performed(score: dict, folder: Path) -> str:
+    """A piece written out for two hands (perform.py), on the piano alone, its MIDI's ticks milliseconds."""
+    piano = Part(score.get("piano", "salamander"), "piano", 0.0, score.get("piano_reverb", 0.35))
+    piano.cap = score.get("velocity_cap", 127)
+    piano.tone.update(score.get("piano_tone") or {})
+    if score.get("piano_shelf"):
+        piano.tone["shelf"] = list(score["piano_shelf"])
+    if score.get("piano_echo"):  # its time in seconds here, as the tempo is never still
+        piano.tone["echo"] = dict(score["piano_echo"])
+    played = perform.play(score, piano)
+    write_piece(score, {"piano": piano}, [(0, 125)], 4, folder)
+    bars = sum(s["bars"] for s in score["sections"])
+    return f"{folder.name}: performed, {bars} bars, {played.time(played.end):.0f} s, {len(piano.notes)} notes"
+
+
+def write_piece(score: dict, parts: dict, tempos: list, beats: int, folder: Path) -> None:
+    """A piece's MIDI files, one a part, and its mix sheet."""
     folder.mkdir(parents=True, exist_ok=True)
     sheet = []
-    for name, part in piece.parts.items():
-        write_part(part, piece.tempos, folder / f"{name}.mid", (piece.beats, 2))
+    for name, part in parts.items():
+        write_part(part, tempos, folder / f"{name}.mid", (beats, 2))
         library, sfz, _ = INSTRUMENTS[part.instrument]
         sheet.append({"part": name, "library": library, "sfz": sfz, "role": part.role,
                       "gain_db": ROLES[part.role] + score.get("gains", {}).get(name, 0.0), "pan": part.pan,
@@ -1477,8 +1518,6 @@ def compose(score: dict, folder: Path) -> str:
     if score.get("loudness") is not None:  # LUFS, -16 unless asked
         mix["loudness"] = score["loudness"]
     (folder / "mix.json").write_text(json.dumps(mix, indent=2))
-    return (f"{folder.name}: {piece.bpm} bpm, {piece.end // piece.bar} bars, "
-            f"{piece.seconds(0, piece.end + piece.bar):.0f} s, parts {', '.join(piece.parts)}")
 
 
 def main() -> None:

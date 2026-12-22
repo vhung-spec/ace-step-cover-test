@@ -865,3 +865,24 @@ khuyết. Ghi công Salamander Grand Piano (Alexander Holm, CC BY 3.0) trong Tra
 | 08 | Pages in the Wind | Trang sách lật trong gió | G major, 3/4 | 56 | 4:29 |
 | 09 | Music from the Next Room | Tiếng đàn phòng bên | F# minor | 54 | 4:47 |
 | 10 | A Letter Sealed with Wax | Lá thư niêm sáp | Eb major | 54 | 4:47 |
+
+## Chơi như nghệ sĩ: `perform.py`, kiểu `nghe-si` và "Người thắp đèn cuối cùng" (vòng 57)
+
+Người dùng gửi một bài tham khảo và muốn: "u buồn nhưng dễ chịu; bí ẩn nhưng không kinh dị; có giai điệu nhưng không gây mất
+tập trung; có cảm xúc biểu diễn như nghệ sĩ piano thật; không lặp đi lặp lại một công thức sáng tác", làm trước một bài. Chỉ
+đo âm thanh và cách chơi của bài đó (trong máy làm việc, không đưa vào đây), không lấy giai điệu hay hoà âm: valse chậm,
+nhịp đều (lệch 3 %), giai điệu gõ mạnh hơn nốt trong hợp âm rất nhiều, trầm khẽ nhất, câu to câu nhỏ cách nhau 11 LU (các
+bài trước 6), mỗi lần trở lại đổi cách đệm.
+
+- `dark/perform.py`: bài viết từng nốt cho hai tay, từng bè (`voices`), mỗi đoạn một cách đệm riêng, rồi được chơi như
+  người: nhịp thở theo đúng độ dài từng câu (không còn bốn ô một câu), chần chừ trước nốt cao nhất, nghỉ lấy hơi, giữ nốt;
+  giai điệu nổi trên nốt đệm (11) và trầm (12); hợp âm lệch nhau vài phần trăm giây, có chỗ rải; nốt hoa mỹ lách vào trước
+  phách; câu chạy bắt đầu chậm, dồn rồi lắng; pedal thay ngay sau khi hợp âm mới vang, và nhả nhanh khi giai điệu bước nửa
+  cung (nốt cũ không rít với nốt mới). MIDI tính bằng mili giây.
+- Kiểu `nghe-si`: Salamander, gõ từ khẽ tới vừa (33-56, đúng các lớp mẫu đẹp của đàn), không tiếng vọng, phòng 4,8 s gửi 0,2,
+  màu tiếng chỉnh theo phổ trung bình của bài tham khảo (`EQ_ARTIST`).
+- `nguoi-thap-den` (The Last Lamplighter / Người thắp đèn cuối cùng), Đô thứ, nhịp ba, 75 ô, khoảng 3:35, tám đoạn: sương
+  (quãng năm chồng, hai đốm lửa), bước chân (valse thưa, câu 5 + 6 ô), đi xa hơn (tay trái chảy), những ngọn đèn (Lab, Si,
+  Rê, mỗi ngọn sáng thêm một quãng ba; chủ đề ở quãng tám; câu chạy rơi xuống một nốt Si), quảng trường (bè hợp xướng Mi
+  trưởng quanh nốt Si đó), tuyết (giai điệu ở tay trái), nhớ lại (như hộp nhạc), ngọn đèn cuối: nốt cuối cùng mới là Đô
+  trưởng. 167 bài cũ soạn ra y như trước.
