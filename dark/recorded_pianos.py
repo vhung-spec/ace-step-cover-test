@@ -88,7 +88,7 @@ FUCHS = ("https://huggingface.co/datasets/cueharbor/starter-instruments/resolve/
 # and 51, and the lowest corner of the low-pass that sees to it (Hz); phase: how far the right side is turned (1:
 # fully); hush: how far steady hiss is let down (dB); release: the dampers (s).
 PIANOS = {
-    "yamaha-upright": {"low": -15.0, "nudge": 7.0, "tame": (-62.0, -50.0, 2800.0), "phase": 0.3, "hush": 0.0,
+    "yamaha-upright": {"low": -18.0, "nudge": 7.0, "tame": (-62.0, -50.0, 2800.0), "phase": 0.3, "hush": 0.0,
                        "release": 0.5},
     "meta-upright": {"low": -3.0, "nudge": 4.0, "tame": None, "phase": 0.3, "hush": 12.0, "release": 0.6},
 }
