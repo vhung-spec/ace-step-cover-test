@@ -1,0 +1,17 @@
+{
+  "like": "nguoi-thap-den-v2b",
+  "title": "Người thắp đèn cuối cùng (V2C)",
+  "about": "Bản V2C: như V2B, thêm một lớp đàn dây kéo liền rất khẽ phía sau (cello và viola thay nhau, chỉ một bè một lúc): cello đi xuống từng bậc dưới giai điệu, viola giữ nốt chung khi các ngọn đèn đổi giọng, cello hát chủ đề thấp hơn một quãng tám ở đoạn cao nhất; đoạn mở đầu, năm ô đầu của mỗi đoạn được giữ nguyên và nốt Si đơn độc để piano một mình.",
+  "gains": {"piano-layer": 2.0, "cello": -5.0, "viola": -6.0},
+  "strings": {
+    "steps": {"cello": "r:3 | r:3 | r:3 | r:3 | r:3 | C3:3 | D3:3 | G3:3 | F3:3 | _:3 | F3:3"},
+    "further": {"cello": "Eb3:3 | D3:3 | C3:3 | Bb2:3 | C3:3 | F3:3 | Eb3:3 | Db3:3"},
+    "lamps": {
+      "viola": "Eb4:3 | _:3 | D#4:3 | F#4:3 | _:3 | A4:3 | Ab4:3 | G4:3' | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3",
+      "cello": "r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | D4:1.5 Eb4:0.5 C4:1 | G3:2 Bb3:1 | C4:1.5 D4:0.5 Eb4:1 | F4:2 Eb4:0.5 C4:0.5 | D4:1 C4:1 G3:1 | C4:3 | _:1.5' r:1.5 | r:3"},
+    "square": {"viola": "B3:3 | _:3 | C#4:3 | B3:3 | A3:3 | _:3' | C#4:3 | C#4:1 B3:1 C#4:1 | C#4:3 | C4:3 | C4:2 B3:1"},
+    "snow": {"cello": "r:3 | r:3 | r:3 | r:3 | r:3 | G3:3 | F3:3 | Eb3:3 | C3:3 | D3:3"},
+    "memory": {"viola": "G4:3 | F4:3 | Eb4:3 | C4:3' | Eb4:3 | D4:3 | C4:3 | Eb4:3 | D4:3'"},
+    "last lamp": {"cello": "Eb3:3 | G3:3 | _:3' | r:3 | r:3"}
+  }
+}

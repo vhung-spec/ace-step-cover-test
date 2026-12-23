@@ -1,0 +1,90 @@
+{
+  "title": "Mùa thu sân trường cũ",
+  "about": "Round 52 (\"hãy sáng tạo cho tôi 5 bài nhạc dark academia, giai điệu nhẹ nhàng, dễ chịu, buồn mà không đáng sợ\"): Autumn in the Old Courtyard, B minor, 4/4 at 56 bpm. The tune falls like leaves, three quick steps and a long note, each bar a step lower (F#-E-D, C#; E-D-C#, B; D-C#-B, A# over F#7, a suspension), and rests on B; then the wind lifts it again, D-E-F# over D major seven and up to G over G major seven, and it settles through C#m7b5 and F#7 on B. The middle, in D major, climbs a D major seven chord and falls by step through E minor nine and A7 (D falling to C#), then down a chain of fifths (F#m7, Bm7, Em7) to F#7. The intro is the tune's second phrase, and comes back after the middle; the piano answers the long B's with a little falling turn (F#-E-D-C#-D) and the A7 with E-G-A. On hoc-duong (the album 9 sound), its highs eased as 4/4 pieces needed (a shelf from 1 kHz, -2.5 dB). An original tune. Round 53 (\"bài 3 bạn thử cho âm thanh gần tai hơn 1 chút\"): the piano a little nearer, nothing else changed: it sends 0.18 into the hall (hoc-duong's 0.25, about 3 dB less reverb) and its echo is softer (0.07, not 0.11); from round 54 hoc-duong's own, for all five.",
+  "style": "hoc-duong",
+  "piano_shelf": [
+    1000,
+    -2.5
+  ],
+  "bpm": 56,
+  "beats": 4,
+  "sections": [
+    {
+      "bars": 4,
+      "chords": "Dmaj7 | Gmaj7 | C#m7b5:2 F#7:2 | Bm",
+      "melody": "D5:1 E5:1 F#5:2 | G5:1.5 F#5:0.5 E5:2 | B4:1 E5:1 C#5:1 A#4:1 | B4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Bmadd9 | Em9 | F#7sus4:2 F#7:2 | Bm | Dmaj7 | Gmaj7 | C#m7b5:2 F#7:2 | Bm",
+      "melody": "F#5:0.5 E5:0.5 D5:1 C#5:2 | E5:0.5 D5:0.5 C#5:1 B4:2 | D5:0.5 C#5:0.5 B4:1 A#4:2 | B4:3 r:1 | D5:1 E5:1 F#5:2 | G5:1.5 F#5:0.5 E5:2 | B4:1 E5:1 C#5:1 A#4:1 | B4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Bmadd9 | Em9 | F#7sus4:2 F#7:2 | Bm | Dmaj7 | Gmaj7 | C#m7b5:2 F#7:2 | Bm",
+      "melody": "F#5:0.5 E5:0.5 D5:1 C#5:2 | E5:0.5 D5:0.5 C#5:1 B4:2 | D5:0.5 C#5:0.5 B4:1 A#4:2 | B4:3 r:1 | D5:1 E5:0.5 F#5:0.5 F#5:2 | G5:1.5 F#5:0.5 E5:2 | B4:1 E5:1 C#5:1 A#4:1 | B4:3 r:1",
+      "answer": "r:4 | r:4 | r:4 | r:1 F#4:1 E4:0.5 D4:0.5 C#4:0.5 D4:0.5 | r:4 | r:4 | r:4 | r:1 F#4:1 E4:0.5 D4:0.5 C#4:0.5 D4:0.5",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Dmaj7 | Gmaj7/D | Em9 | A7sus4:2 A7:2 | F#m7 | Bm7 | Em7 | F#7sus4:2 F#7:2",
+      "melody": "A4:1 D5:1 F#5:2 | E5:1.5 F#5:0.5 D5:2 | G5:2 F#5:1 E5:1 | D5:2 C#5:2 | F#5:1.5 E5:0.5 C#5:2 | D5:1.5 C#5:0.5 B4:2 | G4:1 B4:1 E5:1.5 D5:0.5 | C#5:1 B4:1 A#4:2",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Bmadd9 | Em9 | F#7sus4:2 F#7:2 | Bm | Dmaj7 | Gmaj7 | C#m7b5:2 F#7:2 | Bm",
+      "melody": "F#5:0.5 E5:0.5 D5:1 C#5:2 | E5:0.5 D5:0.5 C#5:1 B4:2 | D5:0.5 C#5:0.5 B4:1 F#4+A#4:2 | B4:3 r:1 | D5:1 E5:1 A4+F#5:2 | G5:1.5 F#5:0.5 G4+E5:2 | B4:1 E5:1 C#5:1 A#4:1 | B4:3 r:1",
+      "answer": "r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:1 F#4:1 E4:0.5 D4:0.5 C#4:0.5 D4:0.5",
+      "texture": "flow",
+      "dyn": 0.27,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Dmaj7 | Gmaj7/D | Em9 | A7sus4:2 A7:2 | F#m7 | Bm7 | Em7 | F#7sus4:2 F#7:2",
+      "melody": "A4:1 D5:1 A4+F#5:2 | E5:1.5 F#5:0.5 B4+D5:2 | B4+G5:2 F#5:1 E5:1 | D5:2 C#5:2 | A4+F#5:1.5 E5:0.5 A4+C#5:2 | D5:1.5 C#5:0.5 B4:2 | G4:1 B4:1 E5:1.5 D5:0.5 | C#5:1 B4:1 A#4:2",
+      "answer": "r:4 | r:4 | r:4 | r:2 E4:0.5 G4:0.5 A4:1 | r:4 | r:4 | r:4 | r:4",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 4,
+      "chords": "Dmaj7 | Gmaj7 | C#m7b5:2 F#7:2 | Bm",
+      "melody": "D5:1 E5:1 F#5:2 | G5:1.5 F#5:0.5 E5:2 | B4:1 E5:1 C#5:1 A#4:1 | B4:3 r:1",
+      "answer": "r:4 | r:4 | r:4 | r:1 F#4:1 E4:0.5 D4:0.5 C#4:0.5 D4:0.5",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Bmadd9 | Em9 | F#7sus4:2 F#7:2 | Bm | Dmaj7 | Gmaj7 | C#m7b5:2 F#7:2 | Bm",
+      "melody": "F#5:0.5 E5:0.5 D5:1 C#5:2 | E5:0.5 D5:0.5 C#5:1 B4:2 | D5:0.5 C#5:0.5 B4:1 A#4:2 | B4:3 r:1 | D5:1 E5:1 F#5:2 | G5:1.5 F#5:0.5 E5:2 | B4:1 E5:1 C#5:1 A#4:1 | B4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 6,
+      "chords": "Bmadd9 | Em9 | F#7sus4:2 F#7:2 | Bm | Em9 | Bmadd9",
+      "melody": "F#5:0.5 E5:0.5 D5:1 C#5:2 | E5:0.5 D5:0.5 C#5:1 B4:2 | D5:0.5 C#5:0.5 B4:1 A#4:2 | B4:4 | F#5:2 D5:2 | B4:4",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": [],
+      "rit": true
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "title": "Tiếng đàn phòng bên",
+  "about": "Round 55 (\"hãy sản xuất thêm 5 bài tiếp, gia điệu nhẹ nhàng du dương, buồn nhẹ mà không kinh dị, nặng nề\"): Music from the Next Room, F# minor, 4/4 at 54 bpm, someone next door practising a tender song. The tune climbs a step at a time to a long E over F# minor seven (A-B-C#, E), falls D-C#-A over A major on its third, climbs again to a long F# over B minor seven, and leans on F# over C#7, falling to E# (a suspension); the second time it turns from F# over A six and closes on A through B minor seven and C#7. The middle, in A major, falls from F# over B minor nine and walks up through C# minor seven and D major seven to a suspension over E7, then climbs to F# over F# minor nine and comes back through C#7. The intro is the tune's second half; later the long notes are sung in thirds and the piano answers the suspensions (G#-B-C# under the E#, B-D-E under the G#). On hoc-duong (the album 9 sound, nearer since round 54), its highs eased a little (a shelf from 1 kHz, -3.0 dB). An original tune.",
+  "style": "hoc-duong",
+  "piano_shelf": [
+    1000,
+    -3.0
+  ],
+  "bpm": 54,
+  "beats": 4,
+  "sections": [
+    {
+      "bars": 4,
+      "chords": "F#m7 | A6 | Bm7:2 C#7:2 | F#m",
+      "melody": "A4:1 B4:0.5 C#5:0.5 E5:2 | F#5:1 E5:1 C#5:2 | D5:1 B4:1 B4:1 G#4:1 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "F#m7 | A/C# | Bm7 | C#7sus4:2 C#7:2 | F#m7 | A6 | Bm7:2 C#7:2 | F#m",
+      "melody": "A4:1 B4:0.5 C#5:0.5 E5:2 | D5:1 C#5:1 A4:2 | B4:0.5 C#5:0.5 D5:1 F#5:2 | F#5:2 E#5:2 | A4:1 B4:0.5 C#5:0.5 E5:2 | F#5:1 E5:1 C#5:2 | D5:1 B4:1 B4:1 G#4:1 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "F#m7 | A/C# | Bm7 | C#7sus4:2 C#7:2 | F#m7 | A6 | Bm7:2 C#7:2 | F#m",
+      "melody": "A4:1 B4:0.5 C#5:0.5 E5:2 | D5:1 C#5:1 A4:2 | B4:0.5 C#5:0.5 D5:1 F#5:2 | F#5:2 E#5:2 | A4:1 B4:0.5 C#5:0.5 E5:2 | F#5:1 E5:1 C#5:2 | D5:1 B4:1 B4:1 G#4:1 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:2 G#4:0.5 B4:0.5 C#5:1 | r:4 | r:4 | r:4 | r:1 C#4:1 E4:0.5 D4:0.5 C#4:1"
+    },
+    {
+      "bars": 8,
+      "chords": "Bm9 | C#m7 | Dmaj7 | E7sus4:2 E7:2 | Amaj7 | F#m9 | Bm7 | C#7sus4:2 C#7:2",
+      "melody": "F#5:1.5 E5:0.5 C#5:1 A4:1 | E5:2 B4:1 C#5:1 | D5:1.5 C#5:0.5 A4:2 | A4:2 G#4:2 | C#5:1.5 D5:0.5 E5:2 | F#5:2 E5:1 C#5:1 | D5:1.5 C#5:0.5 B4:2 | C#5:2 B4:1 G#4:1",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "F#m7 | A/C# | Bm7 | C#7sus4:2 C#7:2 | F#m7 | A6 | Bm7:2 C#7:2 | F#m",
+      "melody": "A4:1 B4:0.5 C#5:0.5 C#5+E5:2 | D5:1 C#5:1 E4+A4:2 | B4:0.5 C#5:0.5 D5:1 D5+F#5:2 | F#5:2 E#5:2 | A4:1 B4:0.5 C#5:0.5 C#5+E5:2 | F#5:1 E5:1 A4+C#5:2 | D5:1 B4:1 B4:1 G#4:1 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.27,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Bm9 | C#m7 | Dmaj7 | E7sus4:2 E7:2 | Amaj7 | F#m9 | Bm7 | C#7sus4:2 C#7:2",
+      "melody": "F#5:1.5 E5:0.5 C#5:1 A4:1 | G#4+E5:2 B4:1 C#5:1 | D5:1.5 C#5:0.5 A4:2 | A4:2 G#4:2 | C#5:1.5 D5:0.5 C#5+E5:2 | A4+F#5:2 E5:1 C#5:1 | D5:1.5 C#5:0.5 B4:2 | C#5:2 B4:1 G#4:1",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:2 B3:0.5 D4:0.5 E4:1 | r:4 | r:4 | r:4 | r:4"
+    },
+    {
+      "bars": 4,
+      "chords": "F#m7 | A6 | Bm7:2 C#7:2 | F#m",
+      "melody": "A4:1 B4:0.5 C#5:0.5 E5:2 | F#5:1 E5:1 C#5:2 | D5:1 B4:1 B4:1 G#4:1 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:1 C#4:1 E4:0.5 D4:0.5 C#4:1"
+    },
+    {
+      "bars": 8,
+      "chords": "F#m7 | A/C# | Bm7 | C#7sus4:2 C#7:2 | F#m7 | A6 | Bm7:2 C#7:2 | F#m",
+      "melody": "A4:1 B4:0.5 C#5:0.5 E5:2 | D5:1 C#5:1 A4:2 | B4:0.5 C#5:0.5 D5:1 F#5:2 | F#5:2 E#5:2 | A4:1 B4:0.5 C#5:0.5 E5:2 | F#5:1 E5:1 C#5:2 | D5:1 B4:1 B4:1 G#4:1 | A4:3 r:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 6,
+      "chords": "F#m7 | A/C# | Bm7 | C#7sus4:2 C#7:2 | Dmaj7 | F#madd9",
+      "melody": "A4:1 B4:0.5 C#5:0.5 E5:2 | D5:1 C#5:1 A4:2 | B4:0.5 C#5:0.5 D5:1 F#5:2 | F#5:2 E#5:2 | F#5:2 E5:1 C#5:1 | C#5:4",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": [],
+      "rit": true
+    }
+  ]
+}

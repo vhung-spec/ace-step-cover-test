@@ -1,0 +1,52 @@
+{
+  "title": "Người thắp đèn cuối cùng",
+  "about": "The Last Lamplighter. Một người thắp đèn đi qua khu phố cổ trong sương. Bài viết cho hai tay từng nốt, mỗi đoạn một cách chơi: sương (hợp âm quãng năm chồng, đèn đầu tiên loé lên), bước chân (điệu valse thưa), đi xa hơn (tay trái chảy), những ngọn đèn (Lab, Si, Rê, mỗi ngọn sáng lên một quãng ba), quảng trường (bè hợp xướng Mi trưởng), đường về (giai điệu ở tay trái, tuyết rơi ở tay phải), nhớ lại (như hộp nhạc), và ngọn đèn cuối: Đô trưởng.",
+  "style": "nghe-si",
+  "beats": 3,
+  "perform": {"seed": 3, "rubato": 1.0},
+  "sections": [
+    {"name": "fog", "bars": 6, "bpm": 58, "rubato": 1.25, "phrases": [2, 4], "roll_ms": 100, "dyn": "0:p 2:p 3.5:mp 5:p 6:p", "pedal": "T", "weight": {"T": 1},
+     "voices": {
+       "S": "r:1.5 (G4,D5)G5:1.5 | r:1 (Eb5,Ab5)C6:2 | D5:2 Eb5:1 | C5:2 G4:1 | D5:3 | _:1.5! r:1.5",
+       "T": "~C3+G3+D4:3 | ~Ab2+Eb3+Bb3:3 | ~F2+C3+G3:3 | _:3 | ~G2+D3+F3+C4:3 | _:3"}},
+    {"name": "steps", "bars": 11, "bpm": 70, "phrases": [5, 6], "dyn": "0:p 2:p 3.2:mp 5:p 6:p 6.6:mp 8:p 9:p 11:pp",
+     "voices": {
+       "S": "D5:1.5 Eb5:0.5 C5:1 | G4:2 Bb4:1 | C5:1.5 D5:0.5 Eb5:1 | G5:2^ F5:0.5 Eb5:0.5 | D5:3' | Ab4:1 C5:1 Eb5:1 | F5:1.5^ Eb5:0.5 D5:1 | Bb4:2 G4:1 | Eb5:1 C5:1 Ab4:1 | G4:3 | _:2 r:1",
+       "A": "r:3 | r:3 | r:3 | r:1 C5:1 r:1 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3",
+       "T": "r:1 G3+C4+Eb4:2 | r:1 G3+D4:2 | r:1 G3:1 Eb4:1 | r:1 ~Eb3+G3+C4:2 | r:1 F3+Bb3+D4:1 E3+Bb3+D4:1 | r:1 Eb3+G3+C4:2 | r:1 Ab3+C4:1 Ab3+D4:1 | r:1 Bb3+D4:1 G3+Bb3+D4:1 | r:0.5 F3:0.5 Ab3:0.5 C4:1.5 | r:1 F3+C4:1 F3+B3:1 | D4:1 Eb4:0.5 D4:0.5 B3:1",
+       "B": "C3:3 | Bb2:3 | A2:3 | Ab2:3 | G2:3 | F2:3 | Bb2:3 | Eb3:3 | Db3:3 | G2:3 | _:3"}},
+    {"name": "further", "bars": 8, "bpm": 74, "phrases": [4, 4], "dyn": "0:p 1.5:mp 3:mf 4.5:mp 6:mp 8:mp",
+     "voices": {
+       "S": "D5:1.5 Eb5:0.5 C5:1 | Bb4:1 D5:1 F5:1 | Eb5:1.5 F5:0.5 G5:1 | Bb5:2^ Ab5:0.5 G5:0.5 | G5:1.5 F5:0.5 Eb5:1 | F5:2 G5:1 | Ab5:1.5 G5:0.5 F5:1 | Eb5:2' Db5:1",
+       "A": "r:3 | r:3 | C5:3 | Eb5:2 Bb4:1 | C5:3 | C5:3 | Db5:3 | G4:2 r:1",
+       "T": "r:0.5 G3:0.5 D4:0.5 G4:1 G3:0.5 | r:0.5 F3:0.5 G3:0.5 D4:1.5 | r:0.5 Eb3:0.5 G3:0.5 C4:0.5 Eb4:0.5 G4:0.5 | ~Eb3+Bb3+Eb4:3 | r:0.5 C3:0.5 Ab3:0.5 Eb4:1 Ab3:0.5 | r:0.5 Ab3:0.5 C4:0.5 F4:0.5 C4:0.5 Ab3:0.5 | r:0.5 Bb3:0.5 Db4:0.5 Ab4:1 Db4:0.5 | r:0.5 Eb3:0.5 G3:0.5 Db4:1.5",
+       "B": "C3:3 | Bb2:3 | Ab2:3 | G2:3 | F2:3 | Db3:3 | Eb3:3 | Bb2:3"}},
+    {"name": "lamps", "bars": 15, "tempo": "0:78 6:80 8:76 12:72 14:60 15:56", "pedal_at": ["15.2"], "phrases": [2, 2, 4, 4, 3], "dyn": "0:mp 4:mp 8:mf 11.4:mf 12.5:mp 13.5:mp 14:p 15:p",
+     "voices": {
+       "S": "C5:1.5 Bb4:0.5 C5:1 | (Ab4,C5)Eb5:3 | D#5:2 C#5:1 | (B4,D#5)F#5:3 | F#5:1.5 E5:0.5 F#5:1 | (D5,F#5)A5:3 | Ab5:1.5 G5:0.5 F5:1 | G5:1 B5:1 D6:1 | D5+G5+D6:1.5 Eb5+Eb6:0.5 C5+C6:1 | G4+G5:2 Bb4+Bb5:1 | C5+C6:1.5 D5+D6:0.5 Eb5+Eb6:1 | F5+F6:2^ Eb5+Eb6:0.5 C5+C6:0.5 | D5+D6:1 C5+C6:1 G5:1 | {F6,D6,C6,A5,G5,F5,D5,C5,A4,G4,F4,D4}:3 | r:1 B4:2!",
+       "T": "<Eb3,Bb3,C4>:1 <Eb4,C4,Bb3>:1 <Eb3,Bb3,C4>:1 | <Ab3,Eb4,Ab3>:1 <Bb3,Eb4,C4>:1 <Ab3,Eb4,C4>:1 | <F#3,C#4,D#4>:1 <F#4,D#4,C#4>:1 <F#3,C#4,D#4>:1 | <B3,F#4,D#4>:1 <C#4,F#4,D#4>:1 <B3,F#4,D#4>:1 | <A3,E4,F#4>:1 <A4,F#4,E4>:1 <A3,E4,F#4>:1 | <D4,A4,F#4>:1 <E4,A4,F#4>:1 <D4,A4,F#4>:1 | <F3,C4,D4>:1 <F4,D4,C4>:1 <F3,C4,D4>:1 | <D3,F3,C4>:1 <F4,C4,F3>:1 <D4,F4,B3>:1 | r:1 <G3,Eb4,G4>:1 <Eb4,G3,Eb4>:1 | <Eb3,Ab3,C4>:1 <Eb4,C4,Ab3>:1 <Eb3,Ab3,C4>:1 | <C3,Ab3,Eb4>:1 <G4,Eb4,Ab3>:1 <C4,Eb4,G4>:1 | ~Ab2+F3+C4:1 <F4,C4,Ab3>:1 <F3,C4,F4>:1 | <Eb3,C4,Eb4>:1 <G4,Eb4,C4>:1 <Eb3,C4,Eb4>:1 | ~D3+F3+C4:3 | r:3",
+       "B": "Ab2:3 | C3:3 | B2:3 | D#3:3 | D3:3 | F#2:3 | Ab2:3 | G2:3 | C2:3- | Ab2:3 | F2:3 | Db2:3- | G2:3 | G2:3 | _:3"}},
+    {"name": "square", "bars": 11, "bpm": 59, "rubato": 1.1, "phrases": [6, 5], "roll_ms": 70, "dyn": "0:p 2:p 3.5:mp 5:p 7:p 8:mp 9:p 11:p", "weight": {"T": 1}, "roles": {"A": "bell"},
+     "voices": {
+       "S": "B4:2 C#5:1 | G#4:3 | A4:1 B4:1 C#5:1 | G#4+E5:2^ G#4+D#5:1 | G#4+C#5:2 B4:1 | A4:1 F#4:2' | G#4:1.5 A4:0.5 B4:1 | C#5:1 D#5:1 E5:1 | (C#5,E5)G#5:3 | Ab5:3- | G5:2 F5:1",
+       "A": "r:3 | r:1.5 (B4,E5)G#5:1.5 | r:3 | r:3 | r:3 | r:1.5 (E5,A5)B5:1.5 | r:3 | r:3 | r:3 | r:3 | r:3",
+       "T": "~B3+F#4:2 B3+G#4:1 | ~B3+E4:3 | ~E3+C#4:2 G#3:1 | ~E3+B3:3 | ~A3+E4:3 | ~A3+E4:3 | ~E3+C#4:3 | E3+C#4:1 F#3+B3:1 E3+C#4:1 | ~G#3+C#4+E4:3 | ~Eb3+C4+Eb4:3 | F3+C4:2 F3+B3:1",
+       "B": "E3:3 | C#3:3 | A2:3 | G#2:3 | F#2:3 | B2:3 | A2:3 | A2:3 | A2:3 | Ab2:3 | G2:3"}},
+    {"name": "snow", "bars": 10, "bpm": 68, "phrases": [5, 5], "dyn": "0:p 3:mp 5:p 6:p 6.5:mp 8:p 10:p", "roles": {"T": "lead", "S": "bell"},
+     "voices": {
+       "S": "r:1 G5:0.5 Eb5:0.5 D5:1 | r:0.5 Bb5:0.5 F5:0.5 D5:1.5 | r:1 C6:0.5 G5:0.5 Eb5:1 | r:1.5 C6:0.5 F5:1 | r:1 B5:0.5 G5:0.5 D5:1 | r:0.5 Bb5:0.5 G5:0.5 Eb5:1.5 | r:1 C6:1 Eb6:1 | r:0.5 D6:0.5 C6:0.5 G5:1.5 | r:1 Ab5:0.5 F5:0.5 D5:1 | r:1 C6:0.5 G5:0.5 F5:1",
+       "A": "r:2 G4:1 | r:1 Eb4:2 | r:1 Ab4:2 | r:1 C5:2 | r:1 G4:2 | r:3 | r:1 C5:2 | r:1 G4:2 | r:1 Ab4:2 | r:1 F4:2",
+       "T": "D4:1.5 Eb4:0.5 C4:1 | G3:2 Bb3:1 | C4:1.5 D4:0.5 Eb4:1 | G4:2^ F4:0.5 Eb4:0.5 | D4:3' | Eb4:1 F4:1 G4:1 | Ab4:1.5 G4:0.5 F4:1 | Eb4:2 D4:1 | C4:1 D4:1 Eb4:1 | D4:2 B3:1",
+       "B": "C3+G3:3 | C3:3 | C3+Ab3:3 | C3:3 | B2:3 | Bb2:3 | Ab2:3 | G2:3 | F2:3 | G2:3"}},
+    {"name": "memory", "bars": 9, "bpm": 65, "phrases": [4, 5], "dyn": "0:p 2:p 4:p 5:p 7.5:mp 9:p", "rit": [3, 1.3],
+     "voices": {
+       "S": "D6:1.5 Eb6:0.5 C6:1 | G5:3 | C6:1.5 Bb5:0.5 G5:1 | F5:2' Eb5:1 | D5:1.5 Eb5:0.5 C5:1 | G4:3 | C5:1 D5:1 Eb5:1 | G5:3^ | F5:2 D5:1'",
+       "T": "r:1 G3+C4+Eb4:2 | r:1 F3+Bb3+D4:2 | r:1 Eb3+G3+C4:2 | r:1 C3+Eb3+Ab3:2 | r:1 ~Eb3+G3+C4:2 | r:1 F3+C4:1 F3+B3:1 | r:1 Eb3+G3+C4:2 | r:1 ~C3+Ab3+Eb4:2 | r:1 F3+C4:2",
+       "B": "C3:3 | Bb2:3 | Ab2:3 | F2:3 | Ab2:3 | G2:3 | Ab2:3 | F2:3 | G2:3"}},
+    {"name": "last lamp", "bars": 5, "bpm": 52, "rubato": 1.25, "phrases": [3, 2], "roll_ms": 110, "dyn": "0:p 3:p 5:pp", "pedal": "T", "rit": [5, 1.25], "weight": {"T": 3, "B": 2},
+     "voices": {
+       "S": "r:1 (Eb5,Bb5)C6:2 | r:1.5 (G4,D5)G5:1.5 | r:3 | r:2 (C5,G5)E6:1 | _:3!",
+       "T": "~Ab2+Eb3+Bb3:3 | ~C3+G3+D4:3 | _:3 | ~C3+G3+D4:3 | _:3",
+       "B": "r:3 | r:3 | r:3 | C2:3- | _:3"}}
+  ]
+}

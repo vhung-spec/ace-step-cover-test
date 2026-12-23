@@ -1,0 +1,89 @@
+{
+  "title": "Lá thư niêm sáp",
+  "about": "Round 55 (\"hãy sản xuất thêm 5 bài tiếp, gia điệu nhẹ nhàng du dương, buồn nhẹ mà không kinh dị, nặng nề\"): A Letter Sealed with Wax, E-flat major, 4/4 at 54 bpm, tender and flowing like a hymn. The tune climbs the E-flat chord to E-flat and D, rises again to a high G over A-flat major seven and leans on E-flat over B-flat seven, falling to D (a suspension); the second time it sighs through the borrowed A-flat minor six (E-flat, C-flat, B-flat: bittersweet, never dark) and closes on E-flat through F minor nine and B-flat seven. The middle, in C minor, over a bass walking down C-Bb-Ab-G, climbs a C minor nine chord, rests on a suspension over G7 (C falling to B), and comes home through F minor nine, B-flat seven and E-flat major seven to a high G. The intro is the tune's second half; later the long notes are sung in thirds and sixths and the piano answers from inside (F-Ab-Bb under the D, Bb-G-F-Eb under the last E-flat). It ends on E-flat with an added ninth. On hoc-duong (the album 9 sound, nearer since round 54), its highs eased a little (a shelf from 1 kHz, -3.0 dB). An original tune.",
+  "style": "hoc-duong",
+  "piano_shelf": [
+    1000,
+    -3.0
+  ],
+  "bpm": 54,
+  "beats": 4,
+  "sections": [
+    {
+      "bars": 4,
+      "chords": "Ebmaj7 | Abm6 | Fm9:2 Bb7:2 | Eb",
+      "melody": "G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:1 Cb5:1 Bb4:2 | C5:1 Ab4:1 D5:1 F5:1 | Eb5:3 r:1",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Ebmaj7 | Ebmaj7/G | Abmaj7 | Bb7sus4:2 Bb7:2 | Ebmaj7 | Abm6 | Fm9:2 Bb7:2 | Eb",
+      "melody": "G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:2 D5:1 Bb4:1 | C5:1 Eb5:1 G5:1.5 F5:0.5 | Eb5:2 D5:2 | G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:1 Cb5:1 Bb4:2 | C5:1 Ab4:1 D5:1 F5:1 | Eb5:3 r:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Ebmaj7 | Ebmaj7/G | Abmaj7 | Bb7sus4:2 Bb7:2 | Ebmaj7 | Abm6 | Fm9:2 Bb7:2 | Eb",
+      "melody": "G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:2 D5:1 Bb4:1 | C5:1 Eb5:1 G5:1.5 F5:0.5 | Eb5:2 D5:2 | G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:1 Cb5:1 Bb4:2 | C5:1 Ab4:1 D5:1 F5:1 | Eb5:3 r:1",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:2 F4:0.5 Ab4:0.5 Bb4:1 | r:4 | r:4 | r:4 | r:1 Bb4:1 G4:0.5 F4:0.5 Eb4:1"
+    },
+    {
+      "bars": 8,
+      "chords": "Cm9 | Cm/Bb | Fm7/Ab | G7sus4:2 G7:2 | Fm9 | Bb7 | Ebmaj7 | Bb7sus4:2 Bb7:2",
+      "melody": "G4:1 C5:1 D5:1.5 Eb5:0.5 | Eb5:2 D5:1 C5:1 | C5:1.5 Bb4:0.5 Ab4:1 C5:1 | C5:2 B4:2 | Ab4:1 C5:1 Eb5:1.5 F5:0.5 | F5:2 D5:1 Bb4:1 | G5:1.5 F5:0.5 Eb5:1 D5:1 | Eb5:2 D5:2",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Ebmaj7 | Ebmaj7/G | Abmaj7 | Bb7sus4:2 Bb7:2 | Ebmaj7 | Abm6 | Fm9:2 Bb7:2 | Eb",
+      "melody": "G4:1 Bb4:1 Eb5:1.5 D5:0.5 | G4+Eb5:2 D5:1 Bb4:1 | C5:1 Eb5:1 G5:1.5 F5:0.5 | Eb5:2 Bb4+D5:2 | G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:1 Cb5:1 Bb4:2 | C5:1 Ab4:1 D5:1 F5:1 | G4+Eb5:3 r:1",
+      "texture": "flow",
+      "dyn": 0.27,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Cm9 | Cm/Bb | Fm7/Ab | G7sus4:2 G7:2 | Fm9 | Bb7 | Ebmaj7 | Bb7sus4:2 Bb7:2",
+      "melody": "G4:1 C5:1 D5:1.5 Eb5:0.5 | G4+Eb5:2 D5:1 C5:1 | C5:1.5 Bb4:0.5 Ab4:1 C5:1 | C5:2 G4+B4:2 | Ab4:1 C5:1 Eb5:1.5 F5:0.5 | Ab4+F5:2 D5:1 Bb4:1 | Bb4+G5:1.5 F5:0.5 Eb5:1 D5:1 | Eb5:2 D5:2",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:2 D4:0.5 F4:0.5 G4:1 | r:4 | r:4 | r:4 | r:4"
+    },
+    {
+      "bars": 4,
+      "chords": "Ebmaj7 | Abm6 | Fm9:2 Bb7:2 | Eb",
+      "melody": "G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:1 Cb5:1 Bb4:2 | C5:1 Ab4:1 D5:1 F5:1 | Eb5:3 r:1",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": [],
+      "answer": "r:4 | r:4 | r:4 | r:1 Bb4:1 G4:0.5 F4:0.5 Eb4:1"
+    },
+    {
+      "bars": 8,
+      "chords": "Ebmaj7 | Ebmaj7/G | Abmaj7 | Bb7sus4:2 Bb7:2 | Ebmaj7 | Abm6 | Fm9:2 Bb7:2 | Eb",
+      "melody": "G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:2 D5:1 Bb4:1 | C5:1 Eb5:1 G5:1.5 F5:0.5 | Eb5:2 D5:2 | G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:1 Cb5:1 Bb4:2 | C5:1 Ab4:1 D5:1 F5:1 | Eb5:3 r:1",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 6,
+      "chords": "Ebmaj7 | Ebmaj7/G | Abmaj7 | Bb7sus4:2 Bb7:2 | Abm6 | Ebadd9",
+      "melody": "G4:1 Bb4:1 Eb5:1.5 D5:0.5 | Eb5:2 D5:1 Bb4:1 | C5:1 Eb5:1 G5:1.5 F5:0.5 | Eb5:2 D5:2 | Eb5:1 Cb5:1 Bb4:2 | G4:4",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": [],
+      "rit": true
+    }
+  ]
+}

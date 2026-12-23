@@ -1,0 +1,54 @@
+{
+  "title": "Người thắp đèn cuối cùng (V2B)",
+  "about": "Bản V2B: cùng giai điệu và hoà âm, chơi tiết chế hơn. Đoạn những ngọn đèn thưa đi khoảng bốn phần mười số nốt, không quãng tám, không câu chạy, chủ đề trở lại ở quãng giữa, có chỗ thở sau mỗi ngọn đèn; các đoạn bước chân, tuyết, nhớ lại giữ nguyên nốt, chỉ khẽ hơn.",
+  "style": "nghe-si-ni",
+  "beats": 3,
+  "perform": {"seed": 3, "rubato": 0.75, "grace_ms": 118, "inner": -8, "bass": -10, "bell": -8, "softest": 25},
+  "sections": [
+    {"name": "fog", "bars": 6, "bpm": 58, "rubato": 1.2, "phrases": [2, 4], "roll_ms": 115, "dyn": "0:pp 2:pp 3.5:p 5:pp 6:pp", "pedal": "T",
+     "voices": {
+       "S": "r:1.5 (G4,D5)G5:1.5 | r:1 (Eb5,Ab5)C6:2 | D5:2 Eb5:1 | C5:2 G4:1 | D5:3 | _:1.5! r:1.5",
+       "T": "~C3+G3+D4:3 | ~Ab2+Eb3+Bb3:3 | ~F2+C3+G3:3 | _:3 | ~G2+D3+F3+C4:3 | _:3"}},
+    {"name": "steps", "bars": 11, "bpm": 70, "phrases": [5, 6], "dyn": "0:pp 2:pp 3.2:p 5:pp 6:pp 6.6:p 8:pp 9:pp 11:ppp",
+     "voices": {
+       "S": "D5:1.5 Eb5:0.5 C5:1 | G4:2 Bb4:1 | C5:1.5 D5:0.5 Eb5:1 | G5:2^ F5:0.5 Eb5:0.5 | D5:3' | Ab4:1 C5:1 Eb5:1 | F5:1.5^ Eb5:0.5 D5:1 | Bb4:2 G4:1 | Eb5:1 C5:1 Ab4:1 | G4:3 | _:2 r:1",
+       "A": "r:3 | r:3 | r:3 | r:1 C5:1 r:1 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3",
+       "T": "r:1 G3+C4+Eb4:2 | r:1 G3+D4:2 | r:1 G3:1 Eb4:1 | r:1 ~Eb3+G3+C4:2 | r:1 F3+Bb3+D4:1 E3+Bb3+D4:1 | r:1 Eb3+G3+C4:2 | r:1 Ab3+C4:1 Ab3+D4:1 | r:1 Bb3+D4:1 G3+Bb3+D4:1 | r:0.5 F3:0.5 Ab3:0.5 C4:1.5 | r:1 F3+C4:1 F3+B3:1 | D4:1 Eb4:0.5 D4:0.5 B3:1",
+       "B": "C3:3 | Bb2:3 | A2:3 | Ab2:3 | G2:3 | F2:3 | Bb2:3 | Eb3:3 | Db3:3 | G2:3 | _:3"}},
+    {"name": "further", "bars": 8, "bpm": 71, "phrases": [4, 4], "dyn": "0:pp 1.5:p 3:p 4.5:p 6:p 8:pp",
+     "voices": {
+       "S": "D5:1.5 Eb5:0.5 C5:1 | Bb4:1 D5:1 F5:1 | Eb5:1.5 F5:0.5 G5:1 | Bb5:2^ Ab5:0.5 G5:0.5 | G5:1.5 F5:0.5 Eb5:1' | F5:2 G5:1 | Ab5:1.5 G5:0.5 F5:1 | Eb5:2' Db5:1",
+       "A": "r:3 | r:3 | r:3 | Eb5:2 r:1 | r:3 | C5:3 | r:3 | r:3",
+       "T": "r:1 G3:0.5 D4:1.5 | r:1 F3+D4:2 | r:0.5 Eb3:0.5 G3:0.5 C4:1.5 | ~Eb3+Bb3+Eb4:3 | r:1 C3:0.5 Ab3:1.5 | r:0.5 Ab3:0.5 C4:0.5 F4:1.5 | r:1 Bb3+Db4:2 | r:1 G3+Db4:2",
+       "B": "C3:3 | Bb2:3 | Ab2:3 | G2:3 | F2:3 | Db3:3 | Eb3:3 | Bb2:3"}},
+    {"name": "lamps", "bars": 16, "tempo": "0:70 6:72 9:71 13:67 15:61 16:57", "pedal_at": ["16.2"], "phrases": [2, 2, 2, 2, 3, 2, 3], "dyn": "0:pp 2:pp 4:p 7:p 9:p 11.3:p 13:pp 15:pp 16:ppp",
+     "roles": {"A": "inner"},
+     "voices": {
+       "S": "C5:1.5 Bb4:0.5 C5:1 | (Ab4,C5)Eb5:3' | D#5:2 C#5:1 | (B4,D#5)F#5:3' | F#5:1.5 E5:0.5 F#5:1 | (D5,F#5)A5:3' | Ab5:1.5 G5:0.5 F5:1 | G5:1 D5:1 F5:1' | D5:1.5 Eb5:0.5 C5:1 | G4:2 Bb4:1 | C5:1.5 D5:0.5 Eb5:1 | F5:2^ Eb5:0.5 C5:0.5 | D5:1 C5:1 G4:1' | F5:1 D5:1 C5:1 | A4:1 G4:2 | r:1 B4:2!",
+       "A": "r:3 | r:2 Ab4:1- | r:3 | r:2 B4:1- | r:3 | r:2 D5:1- | r:3 | r:3 | D4:1.5 Eb4:0.5 C4:1 | r:3 | C4:1.5 D4:0.5 Eb4:1 | r:3 | r:3 | r:3 | r:3 | r:3",
+       "T": "r:0.5 Eb3:0.5 Bb3:0.5 C4:0.5 Eb4:0.5 C4:0.5 | r:0.5 Ab3:0.5 Eb4:0.5 C4:0.5 Bb3:1 | r:0.5 F#3:0.5 C#4:0.5 D#4:0.5 F#4:0.5 D#4:0.5 | r:0.5 B3:0.5 F#4:0.5 D#4:0.5 C#4:1 | r:0.5 A3:0.5 E4:0.5 F#4:0.5 A4:0.5 F#4:0.5 | r:0.5 D4:0.5 A4:0.5 F#4:0.5 E4:1 | r:0.5 F3:0.5 C4:0.5 D4:0.5 F4:1 | r:1 F3+C4:1 F3+B3:1 | r:0.5 G3:0.5 r:1 G3:1 | r:0.5 Eb3:0.5 C4:0.5 Eb4:0.5 C4:1 | r:0.5 C3:0.5 Ab3:1 G3:1 | ~Ab3+C4+F4:1.5 C4:0.5 F4:1 | r:0.5 Eb3:0.5 C4:0.5 Eb4:0.5 C4:1 | ~D3+F3+C4:3 | _:3 | r:3",
+       "B": "Ab2:3 | C3:3 | B2:3 | D#3:3 | D3:3 | F#2:3 | Ab2:3 | G2:3 | C3:3 | Ab2:3 | F2:3 | Db3:3 | G2:3 | G2:3 | _:3 | _:3"}},
+    {"name": "square", "bars": 11, "bpm": 58, "rubato": 1.1, "phrases": [6, 5], "roll_ms": 80, "dyn": "0:pp 2:pp 3.5:p 5:pp 7:pp 8:p 9:pp 11:pp", "roles": {"A": "bell"},
+     "voices": {
+       "S": "B4:2 C#5:1 | G#4:3 | A4:1 B4:1 C#5:1 | G#4+E5:2^ G#4+D#5:1 | G#4+C#5:2 B4:1 | A4:1 F#4:2' | G#4:1.5 A4:0.5 B4:1 | C#5:1 D#5:1 E5:1 | (C#5,E5)G#5:3 | Ab5:3- | G5:2 F5:1",
+       "A": "r:3 | r:1.5 (B4,E5)G#5:1.5 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:3",
+       "T": "~B3+F#4:2 B3+G#4:1 | ~B3+E4:3 | ~E3+C#4:2 G#3:1 | ~E3+B3:3 | ~A3+E4:3 | ~A3+E4:3 | ~E3+C#4:3 | E3+C#4:1 F#3+B3:1 E3+C#4:1 | ~G#3+C#4+E4:3 | ~Eb3+C4+Eb4:3 | F3+C4:2 F3+B3:1",
+       "B": "E3:3 | C#3:3 | A2:3 | G#2:3 | F#2:3 | B2:3 | A2:3 | A2:3 | A2:3 | Ab2:3 | G2:3"}},
+    {"name": "snow", "bars": 10, "bpm": 68, "phrases": [5, 5], "dyn": "0:pp 3:p 5:pp 6:pp 6.5:p 8:pp 10:pp", "roles": {"T": "lead", "S": "bell"},
+     "voices": {
+       "S": "r:1 G5:0.5 Eb5:0.5 D5:1 | r:0.5 Bb5:0.5 F5:0.5 D5:1.5 | r:1 C6:0.5 G5:0.5 Eb5:1 | r:1.5 C6:0.5 F5:1 | r:1 B5:0.5 G5:0.5 D5:1 | r:0.5 Bb5:0.5 G5:0.5 Eb5:1.5 | r:1 C6:1 Eb6:1 | r:0.5 D6:0.5 C6:0.5 G5:1.5 | r:1 Ab5:0.5 F5:0.5 D5:1 | r:1 C6:0.5 G5:0.5 F5:1",
+       "A": "r:2 G4:1 | r:1 Eb4:2 | r:1 Ab4:2 | r:1 C5:2 | r:1 G4:2 | r:3 | r:1 C5:2 | r:1 G4:2 | r:1 Ab4:2 | r:1 F4:2",
+       "T": "D4:1.5 Eb4:0.5 C4:1 | G3:2 Bb3:1 | C4:1.5 D4:0.5 Eb4:1 | G4:2^ F4:0.5 Eb4:0.5 | D4:3' | Eb4:1 F4:1 G4:1 | Ab4:1.5 G4:0.5 F4:1 | Eb4:2 D4:1 | C4:1 D4:1 Eb4:1 | D4:2 B3:1",
+       "B": "C3+G3:3 | C3:3 | C3+Ab3:3 | C3:3 | B2:3 | Bb2:3 | Ab2:3 | G2:3 | F2:3 | G2:3"}},
+    {"name": "memory", "bars": 9, "bpm": 65, "phrases": [4, 5], "dyn": "0:pp 2:pp 4:pp 5:pp 7.5:p 9:pp", "rit": [3, 1.25],
+     "voices": {
+       "S": "D6:1.5 Eb6:0.5 C6:1 | G5:3 | C6:1.5 Bb5:0.5 G5:1 | F5:2' Eb5:1 | D5:1.5 Eb5:0.5 C5:1 | G4:3 | C5:1 D5:1 Eb5:1 | G5:3^ | F5:2 D5:1'",
+       "T": "r:1 G3+C4+Eb4:2 | r:1 F3+Bb3+D4:2 | r:1 Eb3+G3+C4:2 | r:1 C3+Eb3+Ab3:2 | r:1 ~Eb3+G3+C4:2 | r:1 F3+C4:1 F3+B3:1 | r:1 Eb3+G3+C4:2 | r:1 ~C3+Ab3+Eb4:2 | r:1 F3+C4:2",
+       "B": "C3:3 | Bb2:3 | Ab2:3 | F2:3 | Ab2:3 | G2:3 | Ab2:3 | F2:3 | G2:3"}},
+    {"name": "last lamp", "bars": 5, "bpm": 52, "rubato": 1.2, "phrases": [3, 2], "roll_ms": 120, "dyn": "0:pp 3:pp 5:ppp", "pedal": "T", "rit": [5, 1.25],
+     "voices": {
+       "S": "r:1 (Eb5,Bb5)C6:2 | r:1.5 (G4,D5)G5:1.5 | r:3 | r:2 (C5,G5)E6:1 | _:3!",
+       "T": "~Ab2+Eb3+Bb3:3 | ~C3+G3+D4:3 | _:3 | ~C3+G3+D4:3 | _:3",
+       "B": "r:3 | r:3 | r:3 | C2:3- | _:3"}}
+  ]
+}

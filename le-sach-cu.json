@@ -1,0 +1,77 @@
+{
+  "title": "Ghi chú bên lề sách cũ",
+  "about": "Round 52 (\"hãy sáng tạo cho tôi 5 bài nhạc dark academia, giai điệu nhẹ nhàng, dễ chịu, buồn mà không đáng sợ\"): Margins of an Old Book, F major, 3/4 at 50 bpm, slow and floating. Every other bar the tune comes in after the first beat with a dotted step (C-D, E-D, Bb-C) and then holds one long note for a whole bar (F, C, D, A), so the left hand's first beat is heard alone; the first sentence ends on A over D minor nine (the question), the second climbs to a high G over C7 and comes home to A over F major seven. The middle, in D minor, climbs a D minor nine chord, holds F over G minor nine on a D in the bass, and leans on D over A7sus4 falling to C#; then up through C6 to G and back down to F. The intro is the last four bars of the tune and comes back after the middle. The second time through, the piano sings a slow inner line under the long notes (A to B-flat under the F, F to E under the C). On hoc-duong (the album 9 sound), its highs eased a little (a shelf from 1 kHz, -1.5 dB). An original tune.",
+  "style": "hoc-duong",
+  "piano_shelf": [1000, -1.5],
+  "bpm": 50,
+  "beats": 3,
+  "sections": [
+    {
+      "bars": 4,
+      "chords": "Fmaj7 | Bbmaj7/F | Gm7/C | Fmaj7",
+      "melody": "r:1 C5:1.5 D5:0.5 | F5:2 D5:1 | D5:2 Bb4:1 | A4:3",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": []
+    },
+    {
+      "bars": 16,
+      "chords": "Fmaj7 | Bbmaj7/F | Fmaj7 | Dm9 | Gm7 | Gm7/C | Am7 | Dm9 | Bbmaj7 | Am7 | Gm9 | C7 | Fmaj7 | Bbmaj7/F | Gm7/C | Fmaj7",
+      "melody": "r:1 C5:1.5 D5:0.5 | F5:3 | r:1 E5:1.5 D5:0.5 | C5:3 | r:1 Bb4:1.5 C5:0.5 | D5:3 | r:1 E5:1.5 C5:0.5 | A4:3 | r:1 D5:1.5 F5:0.5 | E5:2 C5:1 | r:1 D5:1.5 F5:0.5 | G5:2 E5:1 | r:1 C5:1.5 D5:0.5 | F5:2 D5:1 | D5:2 Bb4:1 | A4:3",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Dm9 | Gm9/D | Bbmaj7 | A7sus4:2 A7:1 | Dm9 | C6 | Bbmaj7 | Gm7/C",
+      "melody": "A4:1 D5:1 E5:1 | F5:2 D5:1 | D5:1.5 C5:0.5 A4:1 | D5:2 C#5:1 | A4:1 D5:1 F5:1 | G5:2 E5:1 | F5:1.5 E5:0.5 D5:1 | F5:2 D5:1",
+      "texture": "flow",
+      "dyn": 0.27,
+      "layers": []
+    },
+    {
+      "bars": 16,
+      "chords": "Fmaj7 | Bbmaj7/F | Fmaj7 | Dm9 | Gm7 | Gm7/C | Am7 | Dm9 | Bbmaj7 | Am7 | Gm9 | C7 | Fmaj7 | Bbmaj7/F | Gm7/C | Fmaj7",
+      "melody": "r:1 C5:1.5 D5:0.5 | F5:3 | r:1 E5:1.5 D5:0.5 | C5:3 | r:1 Bb4:1.5 C5:0.5 | D5:3 | r:1 E5:1.5 C5:0.5 | A4:3 | r:1 D5:1.5 F5:0.5 | E5:2 C5:1 | r:1 D5:1.5 F5:0.5 | G5:2 E5:1 | r:1 C5:1.5 D5:0.5 | F5:2 D5:1 | D5:2 Bb4:1 | A4:3",
+      "answer": "r:3 | r:1 A4:1 Bb4:1 | r:3 | r:1 F4:1 E4:1 | r:3 | r:1 Bb4:1 A4:1 | r:3 | r:1 F4:1 E4:1 | r:3 | r:3 | r:3 | r:3 | r:3 | r:1 Bb4:1 A4:1 | r:3 | r:3",
+      "texture": "flow",
+      "dyn": 0.26,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Dm9 | Gm9/D | Bbmaj7 | A7sus4:2 A7:1 | Dm9 | C6 | Bbmaj7 | Gm7/C",
+      "melody": "A4:1 D5:1 E5:1 | A4+F5:2 D5:1 | F4+D5:1.5 C5:0.5 A4:1 | D5:2 C#5:1 | A4:1 D5:1 F5:1 | C5+G5:2 E5:1 | F5:1.5 E5:0.5 D5:1 | F5:2 D5:1",
+      "texture": "flow",
+      "dyn": 0.28,
+      "layers": []
+    },
+    {
+      "bars": 4,
+      "chords": "Fmaj7 | Bbmaj7/F | Gm7/C | Fmaj7",
+      "melody": "r:1 C5:1.5 D5:0.5 | F5:2 D5:1 | D5:2 Bb4:1 | A4:3",
+      "texture": "flow",
+      "dyn": 0.24,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Bbmaj7 | Am7 | Gm9 | C7 | Fmaj7 | Bbmaj7/F | Gm7/C | Fmaj7",
+      "melody": "r:1 D5:1.5 F5:0.5 | E5:2 C5:1 | r:1 D5:1.5 F5:0.5 | G5:2 E5:1 | r:1 C5:1.5 D5:0.5 | F5:3 | D5:2 Bb4:1 | A4:3",
+      "answer": "r:3 | r:3 | r:3 | r:3 | r:3 | r:1 A4:1 Bb4:1 | r:3 | r:3",
+      "texture": "flow",
+      "dyn": 0.25,
+      "layers": []
+    },
+    {
+      "bars": 8,
+      "chords": "Fmaj7 | Bbmaj7/F | Fmaj7 | Dm9 | Bbmaj7 | Gm7/C | Fmaj7 | Fmaj7",
+      "melody": "r:1 C5:1.5 D5:0.5 | F5:3 | r:1 E5:1.5 D5:0.5 | C5:3 | r:1 D5:1.5 F5:0.5 | D5:2 Bb4:1 | C5:3 | A4:3",
+      "texture": "flow",
+      "dyn": 0.22,
+      "layers": [],
+      "rit": true
+    }
+  ]
+}
