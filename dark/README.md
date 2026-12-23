@@ -929,6 +929,6 @@ Năm bản, cùng một tệp `piano.mid` với V2B (trùng từng byte), không
 
 `dark/recorded_pianos.py` (bước "Real uprights" của Actions) tải ba cây upright về lúc dựng, không lưu mẫu nào ở đây: mỗi lực
 đánh được trả lời bằng lần thu gõ mạnh gần đúng như thế (đánh mạnh thì sáng vì chính cây đàn sáng, không vì EQ), các phím cạnh
-nhau được kéo về gần nhau, hai kênh bớt ngược pha để loa điện thoại không nuốt nốt, tiếng xì chỉ hạ 12 dB chứ không cắt sạch
+nhau được kéo về gần nhau, tiếng thịch của thùng đàn dưới mỗi nốt (20-60 Hz) được cắt, hai kênh bớt ngược pha để loa điện thoại không nuốt nốt, tiếng xì chỉ hạ 12 dB chứ không cắt sạch
 (cắt sạch thì nghe như đồ giả). `render_samples.py` có thêm: cỡ phòng (`size`), làm trễ một bè (`delay_ms`), đảo cực
 (`flip`), trần đỉnh riêng (`ceiling_db`, `most_limiting_db`). 171 bài cũ soạn ra y như trước.

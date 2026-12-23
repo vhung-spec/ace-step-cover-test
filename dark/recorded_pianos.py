@@ -33,7 +33,9 @@ highs are taken down, not up):
   right side is turned, partial by partial, part of the way to the left's
   phase, each side's own strengths and decay kept;
 - each sample starts 4 ms before its strike, eased in over 3 ms (before the
-  strike, so the strike is as recorded), at the mixer's rate; steady hiss is
+  strike, so the strike is as recorded), at the mixer's rate; what lies more
+  than an octave under a note (up to 110 Hz) is cut: the case's own thud, 20-60
+  Hz, nearly as loud as a softly struck high note; steady hiss is
   let down 12 dB once a note's highs have died into it, never cut away: a
   piano with silence behind it sounds made, not recorded.
 
@@ -200,8 +202,9 @@ def balance(key: int) -> float:
     return 0.16 * (62 - key) if key < 62 else -0.015 * (key - 62) ** 2
 
 
-def finished(audio: np.ndarray, rate: int, cents: float, hush: float) -> np.ndarray:
-    """At the mixer's rate, `cents` flatter, its steady hiss let down, at LEVEL."""
+def finished(audio: np.ndarray, rate: int, key: int, cents: float, hush: float) -> np.ndarray:
+    """Without the case's thud under it, at the mixer's rate, `cents` flatter, its steady hiss let down, at LEVEL."""
+    audio = sosfilt(butter(2, float(np.clip(hertz(key) / 2, 30, 110)), "high", fs=rate, output="sos"), audio, axis=-1)
     ratio = Fraction(RATE / rate * 2 ** (cents / 1200)).limit_denominator(1200)
     if ratio != 1:
         audio = resample_poly(audio, ratio.numerator, ratio.denominator, axis=1, window=("kaiser", 10.0))
@@ -288,7 +291,7 @@ def write_take(job: tuple) -> float:
     take, settings, to = job
     audio, rate = load(take["path"])
     audio = in_phase(audio, rate, take["freqs"], settings["phase"] * take["turns"])
-    audio = finished(audio[:, : 16 * rate], rate, 0.0, settings["hush"])
+    audio = finished(audio[:, : 16 * rate], rate, take["key"], 0.0, settings["hush"])
     sf.write(to, audio.T, RATE, subtype="PCM_24")
     return float(np.abs(audio).max())
 
@@ -455,7 +458,7 @@ def write_fuchs(job: tuple) -> float:
     lift[0] = 0.0
     audio *= 10 ** (np.interp(np.arange(audio.shape[1]) / rate, FALL_AT + 0.04, lift) / 20)
     # its octaves eased apart a little at both ends, as piano tuners do
-    audio = finished(audio, rate, found["cents"] + 0.3 * max(0, 45 - key) - 0.35 * max(0, key - 76), HUSH)
+    audio = finished(audio, rate, key, found["cents"] + 0.3 * max(0, 45 - key) - 0.35 * max(0, key - 76), HUSH)
     fade = int(3.0 * RATE)
     audio[:, -fade:] *= np.linspace(1, 0, fade) ** 2
     sf.write(to, audio.T, RATE, subtype="PCM_24")
