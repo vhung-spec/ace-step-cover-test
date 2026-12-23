@@ -518,6 +518,8 @@ def mix_folder(folder: Path, sfizz: str, libraries: dict, keep_parts: bool, prem
     for entry, audio in zip(sheet["parts"], audios):
         peak = 20 * np.log10(np.abs(audio).max() + 1e-12)
         audio, lean = image(apply_tone(audio, entry["tone"]), entry["tone"].get("width", 1.0))
+        if entry["tone"].get("flip"):  # its polarity turned over, to agree with the part it is laid under
+            audio = -audio
         if entry["tone"].get("delay_ms"):
             audio = later(audio, entry["tone"]["delay_ms"])
         if entry["tone"].get("wow"):

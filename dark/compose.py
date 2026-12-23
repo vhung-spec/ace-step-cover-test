@@ -579,18 +579,21 @@ STYLES["that-grand"] = REAL | {
 STYLES["that-upright"] = REAL | {"piano": "yamaha-upright", "piano_tone": {}}
 STYLES["that-ni"] = REAL | {"piano": "meta-upright", "piano_tone": {}}
 STYLES["that-ni-cu"] = REAL | {"piano": "fuchs-upright", "piano_tone": {}}
-# V2's pair refined: the upright gives the body (130 Hz to 900 Hz), the grand the deep bass and the detail above, so
-# hardly a frequency is played by both and nothing cancels; they speak together, eased in over 4 ms, not 20-30; the
-# grand's own layers follow the touch; a little more room than the others (9.6 dB under), a third of V2's.
-BODY = [(60, -18), (90, -8), (130, -1), (180, 0), (500, 0), (700, -0.7), (900, -3), (1200, -10), (1600, -22), (2200, -40)]
-REST = [(60, 0), (90, -1), (130, -8), (180, -18), (260, -40), (420, -40), (560, -22), (700, -10), (900, -3), (1200, -0.7),
-        (1600, 0)]
+# V2's pair refined: the upright gives the body (95 to 1300 Hz), the grand the deep bass and the detail above, so hardly
+# a partial is played by both; they speak together (the upright 9 ms later, as its samples start sooner), the grand's
+# polarity turned over. That split, delay and polarity let the fewest of the piece's notes lose their fundamental where
+# the two still meet: 1 % lose more than 1.5 dB (V2 12 %; split at 900 Hz 8 %). Eased in over 4 ms, not 20-30; the
+# grand's own layers follow the touch; a little more room than the others (9.6 dB under), a fifth of V2's.
+BODY = [(52, -18), (78, -8), (95, -3), (114, -1), (157, 0), (715, 0), (1015, -0.7), (1300, -3), (1730, -10), (2315, -22),
+        (3185, -40)]
+REST = [(52, 0), (78, -1), (95, -3), (114, -8), (157, -18), (228, -40), (611, -40), (806, -22), (1015, -10), (1300, -3),
+        (1730, -0.7), (2315, 0)]
 STYLES["that-doi"] = REAL | {
-    "room": NEAR_ROOM | {"rt60": 2.3}, "piano_reverb": 0.115, "gains": {"piano-layer": -3.5},
+    "room": NEAR_ROOM | {"rt60": 2.3}, "piano_reverb": 0.115, "gains": {"piano-layer": -6.0},
     "piano": "yamaha-upright", "piano_tone": {"attack": 0.004, "delay_ms": 9, "eq": [list(q) for q in BODY]},
     "piano_layer": "salamander",
     "piano_layer_tone": {"release_db": -60, "pedal_noise": False, "attack": 0.004, "width": 0.9, "retuned": True,
-                         "eq": [list(q) for q in REST]}}
+                         "flip": True, "eq": [list(q) for q in REST]}}
 
 # The strings a performed piece may have behind the piano (a section's voices of these names): instrument, pan.
 BEHIND = {"cello": ("cellos-dark", -0.25), "viola": ("violas-dark", 0.25)}

@@ -923,12 +923,12 @@ Năm bản, cùng một tệp `piano.mid` với V2B (trùng từng byte), không
 |---|---|---|
 | `nguoi-thap-den-v3a` | `that-grand` | Chỉ Salamander (CC-BY 3.0, Alexander Holm), bảng lực gốc của thư viện, không làm mềm đầu nốt; chỉ bớt 2 dB dưới 100 Hz |
 | `nguoi-thap-den-v3b` | `that-upright` | Chỉ Yamaha đứng của VCSL (CC0): sáu lần thu mỗi nốt trả lời theo lực đánh |
-| `nguoi-thap-den-v3c` | `that-doi` | Bộ V2 tinh chỉnh: upright lo 130-900 Hz, Salamander lo phần còn lại nên không triệt pha; vào cùng lúc; làm mềm 4 ms |
+| `nguoi-thap-den-v3c` | `that-doi` | Bộ V2 tinh chỉnh: upright lo 95-1300 Hz, Salamander (đảo cực) lo phần còn lại, vào cùng lúc; chỉ 1 % số nốt còn mất hơn 1,5 dB ở âm cơ bản (V2: 12 %); làm mềm 4 ms |
 | `nguoi-thap-den-v3d` | `that-ni` | Meta Piano 1.0.1 (Meta Open Sound, CC0), "felt-damped upright", 88 phím x 4 lực |
 | `nguoi-thap-den-v3d2` | `that-ni-cu` | Upright Fuchs & Möhr có dải nỉ trước dây, Tom Guder thu (public domain), 88 phím x 2 lực, lên dây lại từng phím |
 
 `dark/recorded_pianos.py` (bước "Real uprights" của Actions) tải ba cây upright về lúc dựng, không lưu mẫu nào ở đây: mỗi lực
 đánh được trả lời bằng lần thu gõ mạnh gần đúng như thế (đánh mạnh thì sáng vì chính cây đàn sáng, không vì EQ), các phím cạnh
 nhau được kéo về gần nhau, hai kênh bớt ngược pha để loa điện thoại không nuốt nốt, tiếng xì chỉ hạ 12 dB chứ không cắt sạch
-(cắt sạch thì nghe như đồ giả). `render_samples.py` có thêm: cỡ phòng (`size`), làm trễ một bè (`delay_ms`), trần đỉnh riêng
-(`ceiling_db`, `most_limiting_db`). 171 bài cũ soạn ra y như trước.
+(cắt sạch thì nghe như đồ giả). `render_samples.py` có thêm: cỡ phòng (`size`), làm trễ một bè (`delay_ms`), đảo cực
+(`flip`), trần đỉnh riêng (`ceiling_db`, `most_limiting_db`). 171 bài cũ soạn ra y như trước.
