@@ -20,7 +20,8 @@ highs are taken down, not up):
 - a touch is answered by the recording struck about as hard. How hard each
   was struck is read from how loud it is (the keyboard's own trend taken
   out); a touch asks for a strength that rises as the note's loudness does
-  (v squared: 12 dB from 25 to 51), and the nearest recording plays. So a
+  (v squared: 12 dB from 25 to 51), and the nearest recording plays, unless
+  it is far duller or brighter than the keys around. So a
   firmer touch is brighter because the piano was, not because of a filter;
 - neighbours agree: each recording's loudness is made exact, and one brighter
   than the piano as a whole is at that key and strength is brought down
@@ -69,6 +70,8 @@ from fetch_samples import clean_hiss, fetch_library  # noqa: E402
 RATE = 44100
 NAMES = ("C", "Cs", "D", "Ds", "E", "F", "Fs", "G", "Gs", "A", "As", "B")
 HELP = 2.0  # the most a dull sample's highs are lifted (dB)
+EVEN = 2.5  # what being too dull or too bright for its neighbours costs a take (a dB), against being struck too softly or
+# too hard for the touch (1 a dB): at 0.8 one note in ten of the piece was 6 dB duller than the keys around it (Yamaha)
 LEVEL = -24.0  # the loudness (dB) every sample is written at: its first second, as loudness meters hear it
 UNDAMPED = 89  # F6 up: no dampers
 PARTIALS = 12
@@ -85,7 +88,7 @@ FUCHS = ("https://huggingface.co/datasets/cueharbor/starter-instruments/resolve/
 # and 51, and the lowest corner of the low-pass that sees to it (Hz); phase: how far the right side is turned (1:
 # fully); hush: how far steady hiss is let down (dB); release: the dampers (s).
 PIANOS = {
-    "yamaha-upright": {"low": -15.0, "nudge": 5.0, "tame": (-62.0, -50.0, 2800.0), "phase": 0.3, "hush": 0.0,
+    "yamaha-upright": {"low": -15.0, "nudge": 7.0, "tame": (-62.0, -50.0, 2800.0), "phase": 0.3, "hush": 0.0,
                        "release": 0.5},
     "meta-upright": {"low": -3.0, "nudge": 4.0, "tame": None, "phase": 0.3, "hush": 12.0, "release": 0.6},
 }
@@ -264,7 +267,7 @@ class Touch:
         bright = float(self.terms(np.array(self.place(key)), np.array(wanted)) @ self.fit)
         level = np.polyval(self.trend, self.place(near))
         take = min(self.takes[near], key=lambda t: abs(t["loud"] - level - wanted) + (6 if t["loud"] < -44 else 0)
-                   + 0.8 * max(0.0, bright - t["bright"] - HELP, t["bright"] - bright - s["nudge"]))
+                   + EVEN * max(0.0, bright - t["bright"] - HELP, t["bright"] - bright - s["nudge"]))
         corner = None
         if s["tame"]:
             soft, firm, lowest = s["tame"]
