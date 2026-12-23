@@ -905,3 +905,30 @@ emotionally restrained", nghe được ba tiếng liền khi đọc sách. Giữ
 - `nguoi-thap-den-v2c`: V2B y nguyên, thêm một bè dây kéo liền (cello hoặc viola, không bao giờ cả hai), khẽ hơn piano
   khoảng 18 dB (`strings` theo tên đoạn, `Performance.bow`): cello đi xuống từng bậc, viola giữ nốt chung khi đèn đổi giọng,
   cello hát chủ đề thấp một quãng tám; đoạn sương, nốt Si đơn độc và nốt cuối để piano một mình.
+
+## V3: cùng một bản MIDI trên những cây piano thật (vòng 59)
+
+Người dùng và ChatGPT so V2B với bài tham khảo: phần viết đã đạt, nhưng "tiếng đàn V2 đang hơi đục, thiếu chi tiết, thiếu độ
+trong và độ tự nhiên của piano acoustic"; 1,5-5 kHz của V2B là -37,0 dB so với cả bài, bài tham khảo -26,6 (đo lại độc lập:
+đúng). "Không tăng EQ một cách máy móc", đóng băng MIDI của V2B, chỉ làm lại tiếng đàn và không gian.
+
+Vì sao V2 đục (đo được): cả hai cây đàn chỉ chơi lớp mẫu khẽ nhất dù gõ mạnh hay nhẹ (hai mẫu luân phiên của lớp ấy lệch nhau
+tới 25 dB ở dải cao; từ lực 25 lên 51 chỉ to thêm 1,7 dB); EQ cắt 5 dB quanh 2 kHz; hai đàn vào lệch nhau 9 ms, lại bị làm mềm
+20-30 ms; tiếng vang chỉ khẽ hơn đàn 2,6 dB. Hai đàn chồng nhau có triệt pha nhưng nhẹ (12 % số nốt mất hơn 1,5 dB ở âm cơ bản).
+
+Năm bản, cùng một tệp `piano.mid` với V2B (trùng từng byte), không đàn dây, -16 LUFS, đỉnh dưới -1,5 dBTP, cùng một phòng nhỏ
+(11 x 7,5 x 4,2 m, 2 giây, tiếng phòng khẽ hơn đàn khoảng 11 dB):
+
+| Bản | Kiểu | Đàn |
+|---|---|---|
+| `nguoi-thap-den-v3a` | `that-grand` | Chỉ Salamander (CC-BY 3.0, Alexander Holm), bảng lực gốc của thư viện, không làm mềm đầu nốt; chỉ bớt 2 dB dưới 100 Hz |
+| `nguoi-thap-den-v3b` | `that-upright` | Chỉ Yamaha đứng của VCSL (CC0): sáu lần thu mỗi nốt trả lời theo lực đánh |
+| `nguoi-thap-den-v3c` | `that-doi` | Bộ V2 tinh chỉnh: upright lo 130-900 Hz, Salamander lo phần còn lại nên không triệt pha; vào cùng lúc; làm mềm 4 ms |
+| `nguoi-thap-den-v3d` | `that-ni` | Meta Piano 1.0.1 (Meta Open Sound, CC0), "felt-damped upright", 88 phím x 4 lực |
+| `nguoi-thap-den-v3d2` | `that-ni-cu` | Upright Fuchs & Möhr có dải nỉ trước dây, Tom Guder thu (public domain), 88 phím x 2 lực, lên dây lại từng phím |
+
+`dark/recorded_pianos.py` (bước "Real uprights" của Actions) tải ba cây upright về lúc dựng, không lưu mẫu nào ở đây: mỗi lực
+đánh được trả lời bằng lần thu gõ mạnh gần đúng như thế (đánh mạnh thì sáng vì chính cây đàn sáng, không vì EQ), các phím cạnh
+nhau được kéo về gần nhau, hai kênh bớt ngược pha để loa điện thoại không nuốt nốt, tiếng xì chỉ hạ 12 dB chứ không cắt sạch
+(cắt sạch thì nghe như đồ giả). `render_samples.py` có thêm: cỡ phòng (`size`), làm trễ một bè (`delay_ms`), trần đỉnh riêng
+(`ceiling_db`, `most_limiting_db`). 171 bài cũ soạn ra y như trước.

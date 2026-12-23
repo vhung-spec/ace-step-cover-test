@@ -103,12 +103,17 @@ jobs:
         if: steps.which.outputs.skip != 'true'
         run: '"$RUNNER_TEMP/venv/bin/python" dark/piano_model.py out/dark "$RUNNER_TEMP/libs/model"'
 
+      - name: Real uprights (CC0 and public domain recordings), made ready
+        if: steps.which.outputs.skip != 'true'
+        run: '"$RUNNER_TEMP/venv/bin/python" dark/recorded_pianos.py out/dark "$RUNNER_TEMP/libs"'
+
       - name: Play and mix
         if: steps.which.outputs.skip != 'true'
         run: |
           "$RUNNER_TEMP/venv/bin/python" render_samples.py out/dark --sfizz ~/sfizz/sfizz_render \
             --vsco "$RUNNER_TEMP/libs/vsco" --vcsl "$RUNNER_TEMP/libs/vcsl" --model "$RUNNER_TEMP/libs/model" \
-            --salamander "$RUNNER_TEMP/libs/salamander" --jrhodes "$RUNNER_TEMP/libs/jrhodes"
+            --salamander "$RUNNER_TEMP/libs/salamander" --jrhodes "$RUNNER_TEMP/libs/jrhodes" \
+            --recorded "$RUNNER_TEMP/libs/recorded"
 
       - name: The pieces to publish
         if: steps.which.outputs.skip != 'true'

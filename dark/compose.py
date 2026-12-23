@@ -181,6 +181,11 @@ INSTRUMENTS = {
     # the Salamander Grand Piano (a Yamaha C5 grand, by Alexander Holm, CC-BY 3.0): sixteen strengths a
     # key, clean; its release noises and pedal left out
     "salamander": ("salamander", "Salamander Grand Piano V3.sfz", {"release_db": -60, "pedal_noise": False}),
+    # real uprights, every touch answered by a recording struck about as hard (dark/recorded_pianos.py): VCSL's Yamaha
+    # (CC0), Meta Open Sound's felt-damped upright (CC0), Tom Guder's felted Fuchs & Moehr (public domain)
+    "yamaha-upright": ("recorded", "yamaha-upright.sfz", {"width": 0.95}),
+    "meta-upright": ("recorded", "meta-upright.sfz", {"width": 0.9}),
+    "fuchs-upright": ("recorded", "fuchs-upright.sfz", {"width": 0.95}),
     # VSCO's clarinet, held: a few soft answers in its middle (chalumeau and throat) register, each note easing in
     "clarinet": ("vsco", "ClarinetSus.sfz", {"attack": 0.1, "highpass": 150, "lowpass": 3000, "width": 0.5}),
     # the violas as if muted (con sordino): darker (1.8 kHz, steep), each note swelling in (0.35 s), narrow
@@ -555,6 +560,37 @@ STYLES["nghe-si-ni"] = {
     "piano_layer": "salamander", "gains": {"piano-layer": 2.0},
     "piano_layer_tone": {"release_db": -60, "pedal_noise": False, "attack": 0.03, "width": 0.8, "soft_layers": 0.4,
                          "retuned": True, "eq": [list(q) for q in UNDER_FELT]}}
+
+# The same playing on real pianos, as they were recorded (round 59; the user and ChatGPT, comparing V2B with the
+# reference: the writing kept, "tiếng đàn V2 đang hơi đục, thiếu chi tiết, thiếu độ trong và độ tự nhiên của piano
+# acoustic ... không tăng EQ một cách máy móc"). What had dulled V2 (measured): only the softest recordings of both
+# pianos played, whatever the touch (the upright's two takes of that layer 25 dB apart in the highs, its loudness
+# moving 1.7 dB from touch 25 to 51); 5 dB cut at 1.5-2.5 kHz; the two pianos 9 ms apart, eased in over 20-30 ms; the
+# hall only 2.6 dB under the piano. So here the recordings answer the touch (the highs come from firmer strikes, not
+# from an equaliser) and no strike is softened; the room is a small panelled library (11 x 7.5 x 4.2 m, 2 s), its
+# answer 11 dB under the piano; peaks kept under -1.5 dBTP. The bass eased 2 dB under 100 Hz on the grand only.
+NEAR_ROOM = {"rt60": 2.0, "wet": 1.0, "kind": "deep", "predelay": 0.018, "early": 0.45, "highpass": 180,
+             "size": [11.0, 7.5, 4.2]}
+REAL = {"loudness": -16, "balance_db": 0.0, "ceiling_db": -1.8, "most_limiting_db": 5.0, "piano_reverb": 0.1,
+        "room": NEAR_ROOM, "piano_layer": None}
+STYLES["that-grand"] = REAL | {
+    "piano": "salamander", "piano_tone": {"release_db": -60, "pedal_noise": False, "width": 0.9,
+                                          "eq": [[60, -2.5], [90, -2], [140, -0.8], [200, 0]]}}
+STYLES["that-upright"] = REAL | {"piano": "yamaha-upright", "piano_tone": {}}
+STYLES["that-ni"] = REAL | {"piano": "meta-upright", "piano_tone": {}}
+STYLES["that-ni-cu"] = REAL | {"piano": "fuchs-upright", "piano_tone": {}}
+# V2's pair refined: the upright gives the body (130 Hz to 900 Hz), the grand the deep bass and the detail above, so
+# hardly a frequency is played by both and nothing cancels; they speak together, eased in over 4 ms, not 20-30; the
+# grand's own layers follow the touch; a little more room than the others (9.6 dB under), a third of V2's.
+BODY = [(60, -18), (90, -8), (130, -1), (180, 0), (500, 0), (700, -0.7), (900, -3), (1200, -10), (1600, -22), (2200, -40)]
+REST = [(60, 0), (90, -1), (130, -8), (180, -18), (260, -40), (420, -40), (560, -22), (700, -10), (900, -3), (1200, -0.7),
+        (1600, 0)]
+STYLES["that-doi"] = REAL | {
+    "room": NEAR_ROOM | {"rt60": 2.3}, "piano_reverb": 0.115, "gains": {"piano-layer": -3.5},
+    "piano": "yamaha-upright", "piano_tone": {"attack": 0.004, "delay_ms": 9, "eq": [list(q) for q in BODY]},
+    "piano_layer": "salamander",
+    "piano_layer_tone": {"release_db": -60, "pedal_noise": False, "attack": 0.004, "width": 0.9, "retuned": True,
+                         "eq": [list(q) for q in REST]}}
 
 # The strings a performed piece may have behind the piano (a section's voices of these names): instrument, pan.
 BEHIND = {"cello": ("cellos-dark", -0.25), "viola": ("violas-dark", 0.25)}
@@ -1551,13 +1587,16 @@ def write_piece(score: dict, parts: dict, tempos: list, beats: int, folder: Path
                       "notes": len(part.notes)})
     room = score.get("room", {"rt60": 1.2})
     mix = {"hall": {"rt60": room["rt60"], "wet": room.get("wet", 1.0)}
-           | {k: room[k] for k in ("kind", "predelay", "early", "highpass") if k in room}, "parts": sheet,
+           | {k: room[k] for k in ("kind", "predelay", "early", "highpass", "size") if k in room}, "parts": sheet,
            "master": {"tone": 0.0, "air": 0.0, "width": 0.0, "level": 0.0}
            | ({"balance": score["balance_db"]} if score.get("balance_db") is not None else {})}
     if score.get("noise_db") is not None:
         mix["noise"] = {"db": score["noise_db"]}
     if score.get("loudness") is not None:  # LUFS, -16 unless asked
         mix["loudness"] = score["loudness"]
+    for key in ("ceiling_db", "most_limiting_db"):  # its peaks' ceiling (dBFS), and the most the limiter may take off one
+        if score.get(key) is not None:
+            mix[key] = score[key]
     (folder / "mix.json").write_text(json.dumps(mix, indent=2))
 
 

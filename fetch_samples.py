@@ -121,52 +121,57 @@ def sample_folders(sfz: Path, root: Path) -> set:
     return folders
 
 
+def fetch_library(name: str, sfz_files: set, libs: Path) -> Path:
+    """One library's SFZ files and the samples they play, in libs/<name>."""
+    url, commit, always = LIBRARIES[name]
+    dest = Path(libs) / name
+    dest.mkdir(parents=True, exist_ok=True)
+    git(dest, "init", "-q")
+    git(dest, "remote", "add", "origin", url)
+    git(dest, "config", "core.sparseCheckout", "true")
+    patterns = dest / ".git" / "info" / "sparse-checkout"  # first the SFZ files only
+    patterns.parent.mkdir(parents=True, exist_ok=True)
+    patterns.write_text("".join(f"/{f}\n" for f in sorted(sfz_files)))
+    git(dest, "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit)
+    git(dest, "checkout", "-q", "FETCH_HEAD")
+    folders = set(always)
+    for sfz in sfz_files:
+        folders |= sample_folders(dest / sfz, dest)
+    with patterns.open("a") as f:  # then the samples they play
+        f.writelines(f"/{folder}/\n" for folder in sorted(folders))
+    git(dest, "sparse-checkout", "reapply")
+    for sfz in sfz_files:  # Windows paths in the SFZ files; a stray first line (jRhodes3d's) made a comment
+        path = dest / sfz
+        first, _, rest = path.read_text(errors="replace").replace("\\", "/").partition("\n")
+        if first.strip() and not first.lstrip().startswith(("//", "<", "#")) and "=" not in first:
+            first = f"// {first}"
+        path.write_text(f"{first}\n{rest}")
+    wavs = list(dest.rglob("*.wav")) + list(dest.rglob("*.flac"))
+    pointers = [w for w in wavs if w.stat().st_size < 200 and w.read_bytes().startswith(b"version https://git-lfs")]
+    if pointers:
+        git(dest, "lfs", "install", "--local")
+        git(dest, "lfs", "pull")
+    for sfz in sorted(sfz_files & FLIP_POLARITY):
+        print(f"{sfz}: {flip_polarity(dest, sample_folders(dest / sfz, dest))} samples' right channel "
+              f"turned over (it ran opposite the left)")
+    for sfz in sorted(sfz_files & CLEAN_HISS):
+        started = time.time()
+        print(f"{sfz}: {clean_folders(dest, sample_folders(dest / sfz, dest))} samples' hiss hushed "
+              f"({time.time() - started:.0f} s)", flush=True)
+    size = sum(w.stat().st_size for w in wavs)
+    print(f"{name}: {len(sfz_files)} instruments, {len(folders)} sample folders, "
+          f"{len(wavs)} samples, {size / 1e6:.0f} MB")
+    return dest
+
+
 def main(out: str, libs: str) -> int:
     needed = {}
     for sheet in Path(out).glob("*/mix.json"):
         for entry in json.loads(sheet.read_text())["parts"]:
             needed.setdefault(entry["library"], set()).add(entry["sfz"])
     for name, sfz_files in sorted(needed.items()):
-        if name not in LIBRARIES:  # "local": our own instruments, in instruments/
-            continue
-        url, commit, always = LIBRARIES[name]
-        dest = Path(libs) / name
-        dest.mkdir(parents=True, exist_ok=True)
-        git(dest, "init", "-q")
-        git(dest, "remote", "add", "origin", url)
-        git(dest, "config", "core.sparseCheckout", "true")
-        patterns = dest / ".git" / "info" / "sparse-checkout"  # first the SFZ files only
-        patterns.parent.mkdir(parents=True, exist_ok=True)
-        patterns.write_text("".join(f"/{f}\n" for f in sorted(sfz_files)))
-        git(dest, "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit)
-        git(dest, "checkout", "-q", "FETCH_HEAD")
-        folders = set(always)
-        for sfz in sfz_files:
-            folders |= sample_folders(dest / sfz, dest)
-        with patterns.open("a") as f:  # then the samples they play
-            f.writelines(f"/{folder}/\n" for folder in sorted(folders))
-        git(dest, "sparse-checkout", "reapply")
-        for sfz in sfz_files:  # Windows paths in the SFZ files; a stray first line (jRhodes3d's) made a comment
-            path = dest / sfz
-            first, _, rest = path.read_text(errors="replace").replace("\\", "/").partition("\n")
-            if first.strip() and not first.lstrip().startswith(("//", "<", "#")) and "=" not in first:
-                first = f"// {first}"
-            path.write_text(f"{first}\n{rest}")
-        wavs = list(dest.rglob("*.wav")) + list(dest.rglob("*.flac"))
-        pointers = [w for w in wavs if w.stat().st_size < 200 and w.read_bytes().startswith(b"version https://git-lfs")]
-        if pointers:
-            git(dest, "lfs", "install", "--local")
-            git(dest, "lfs", "pull")
-        for sfz in sorted(sfz_files & FLIP_POLARITY):
-            print(f"{sfz}: {flip_polarity(dest, sample_folders(dest / sfz, dest))} samples' right channel "
-                  f"turned over (it ran opposite the left)")
-        for sfz in sorted(sfz_files & CLEAN_HISS):
-            started = time.time()
-            print(f"{sfz}: {clean_folders(dest, sample_folders(dest / sfz, dest))} samples' hiss hushed "
-                  f"({time.time() - started:.0f} s)", flush=True)
-        size = sum(w.stat().st_size for w in wavs)
-        print(f"{name}: {len(sfz_files)} instruments, {len(folders)} sample folders, "
-              f"{len(wavs)} samples, {size / 1e6:.0f} MB")
+        if name in LIBRARIES:  # not "local": our own instruments, in instruments/; "model", "recorded": made by dark/
+            fetch_library(name, sfz_files, Path(libs))
     return 0
 
 

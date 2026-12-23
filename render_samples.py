@@ -417,6 +417,13 @@ def noise_bed(n: int, seed: int = 2) -> np.ndarray:
     return hush * fade
 
 
+def later(audio: np.ndarray, ms: float) -> np.ndarray:
+    """A part that much later, so it speaks together with another whose samples take longer to (the Salamander's strike
+    comes 9 ms after the Yamaha upright's)."""
+    late = int(ms / 1000 * RATE)
+    return np.concatenate([np.zeros((2, late)), audio], axis=1)
+
+
 def limit(audio: np.ndarray, ceiling_db: float = CEILING_DB, attack: float = 0.008,
           release: float = 0.15) -> tuple[np.ndarray, float, float]:
     """A look-ahead limiter whose gain never jumps (a jump clicks): it falls in
@@ -460,19 +467,20 @@ def mono_lows(audio: np.ndarray, below: float = MONO_BELOW) -> np.ndarray:
     return audio - low + low.mean(axis=0, keepdims=True)
 
 
-def finish(mixed: np.ndarray, lufs: float = TARGET_LUFS) -> tuple[np.ndarray, float, float]:
+def finish(mixed: np.ndarray, lufs: float = TARGET_LUFS, ceiling: float = CEILING_DB,
+           most: float = MOST_LIMITING_DB) -> tuple[np.ndarray, float, float]:
     """The piece at lufs (TARGET_LUFS, unless its mix sheet asks for another
-    loudness), limited by at most MOST_LIMITING_DB, or quieter (down to 3 dB
-    under, as QUIETEST_LUFS is under TARGET_LUFS) rather than limited harder:
-    the limited piece, the most it took off a peak (dB) and how much of the
-    time it took over 1 dB."""
+    loudness), limited to `ceiling` by at most `most` dB, or quieter (down to
+    3 dB under, as QUIETEST_LUFS is under TARGET_LUFS) rather than limited
+    harder: the limited piece, the most it took off a peak (dB) and how much
+    of the time it took over 1 dB."""
     meter = pyloudnorm.Meter(RATE)
     loudness = meter.integrated_loudness(mixed.T)
-    over = 20 * np.log10(np.abs(mixed).max()) + lufs - loudness - CEILING_DB - MOST_LIMITING_DB
+    over = 20 * np.log10(np.abs(mixed).max()) + lufs - loudness - ceiling - most
     target = max(lufs - (TARGET_LUFS - QUIETEST_LUFS), lufs - max(0.0, over))  # quieter rather than limited hard
     gain_db = target - loudness
     for _ in range(4):  # limiting lowers the loudness a little: measure again
-        limited, worst, share = limit(mixed * 10 ** (gain_db / 20))
+        limited, worst, share = limit(mixed * 10 ** (gain_db / 20), ceiling)
         error = target - meter.integrated_loudness(limited.T)
         if abs(error) < 0.05:
             break
@@ -493,7 +501,8 @@ def mix_folder(folder: Path, sfizz: str, libraries: dict, keep_parts: bool, prem
     seconds = 4.0 if rt60 <= 2.8 else 1.5 * rt60  # a longer hall rings out in full, as in the app
     hall = sheet["hall"]
     if hall.get("kind") == "deep":  # a natural room: its walls' reflections, then the tail
-        ir = deep_ir(rt60, 1.7 * rt60, hall.get("predelay", 0.03), hall.get("early", 0.5))
+        size = {"room": tuple(hall["size"])} if hall.get("size") else {}
+        ir = deep_ir(rt60, 1.7 * rt60, hall.get("predelay", 0.03), hall.get("early", 0.5), **size)
     else:
         ir = hall_ir(rt60, seconds=seconds)
     wet_level = sheet["hall"].get("wet", 1.0)  # every part's send into it, times this
@@ -509,6 +518,8 @@ def mix_folder(folder: Path, sfizz: str, libraries: dict, keep_parts: bool, prem
     for entry, audio in zip(sheet["parts"], audios):
         peak = 20 * np.log10(np.abs(audio).max() + 1e-12)
         audio, lean = image(apply_tone(audio, entry["tone"]), entry["tone"].get("width", 1.0))
+        if entry["tone"].get("delay_ms"):
+            audio = later(audio, entry["tone"]["delay_ms"])
         if entry["tone"].get("wow"):
             audio = wow(audio, **entry["tone"]["wow"])
         if entry["tone"].get("chorus"):
@@ -546,7 +557,8 @@ def mix_folder(folder: Path, sfizz: str, libraries: dict, keep_parts: bool, prem
         print(f"  master: {report}", flush=True)
     meter = pyloudnorm.Meter(RATE)
     lufs = sheet.get("loudness", TARGET_LUFS)  # YouTube plays music at about -14 and never turns a quieter piece up
-    mixed, worst, share = finish(mono_lows(mixed), lufs)
+    last = {"ceiling": sheet.get("ceiling_db", CEILING_DB), "most": sheet.get("most_limiting_db", MOST_LIMITING_DB)}
+    mixed, worst, share = finish(mono_lows(mixed), lufs, **last)
     quarters = [balance(q) for q in np.array_split(mixed, 4, axis=1)]
     print(f"  limiter: at most {-worst:.1f} dB, {100 * share:.1f} % of the time over 1 dB; left-right balance "
           f"{balance(mixed):+.1f} dB (quarters {', '.join(f'{q:+.1f}' for q in quarters)}); hiss {hiss(mixed):.0f} dB",
@@ -555,7 +567,7 @@ def mix_folder(folder: Path, sfizz: str, libraries: dict, keep_parts: bool, prem
     save(mixed, out)
     if premaster is not None:  # the same piece before its master, as loud, to compare
         premaster.mkdir(parents=True, exist_ok=True)
-        save(finish(unmastered, lufs)[0], premaster / out.name)
+        save(finish(unmastered, lufs, **last)[0], premaster / out.name)
         (premaster / out.name).unlink()
     print(f"{folder.name}: {mixed.shape[1] / RATE:.0f} s, hall {sheet['hall']['rt60']} s (sends x{wet_level:g}), "
           f"{meter.integrated_loudness(mixed.T):.1f} LUFS, peak {20 * np.log10(np.abs(mixed).max()):.1f} dBFS "
@@ -572,12 +584,13 @@ def main() -> None:
     parser.add_argument("--salamander", type=Path, help="needed for the salamander style")
     parser.add_argument("--jrhodes", type=Path, help="needed for the Rhodes (ballad-ep, ballad-rhodes)")
     parser.add_argument("--model", type=Path, help="the modelled pianos (dark/piano_model.py builds them)")
+    parser.add_argument("--recorded", type=Path, help="the real uprights made ready by dark/recorded_pianos.py")
     parser.add_argument("--keep-parts", action="store_true", help="keep each part's WAV")
     parser.add_argument("--premaster", type=Path, help="also save each piece before its master here (MP3)")
     args = parser.parse_args()
     libraries = {"vsco": args.vsco, "vcsl": args.vcsl, "salamander": args.salamander, "jrhodes": args.jrhodes,
                  "local": Path(__file__).parent / "instruments",  # our own instruments (sfizz's oscillators)
-                 "model": args.model}
+                 "model": args.model, "recorded": args.recorded}
     for folder in sorted(p for p in args.out.iterdir() if (p / "mix.json").is_file()):
         print(f"== {folder.name}", flush=True)
         mix_folder(folder, args.sfizz, libraries, args.keep_parts, args.premaster)
